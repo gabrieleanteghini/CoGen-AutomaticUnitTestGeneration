@@ -1,0 +1,42 @@
+package com.spotify.docker;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.eclipse.jgit.lib.Repository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+public class setRepoTest {
+
+  private Git git;
+  private Repository repo;
+
+  @Before
+  public void setUp() {
+    git = new Git();
+    repo = new Repository();
+  }
+
+  @Test
+  public void testSetRepo() {
+    git.setRepo(repo);
+    assertEquals(repo, git.getRepo());
+  }
+  
+  @Test
+  public void testSetRepo_Null() {
+    git.setRepo(null);
+    assertNull(git.getRepo());
+  }
+  
+  @Test
+  public void testSetRepo_MultipleCalls() {
+    Repository repo2 = new Repository();
+    
+    git.setRepo(repo);
+    assertEquals(repo, git.getRepo());
+    
+    git.setRepo(repo2);
+    assertEquals(repo2, git.getRepo());
+  }
+}

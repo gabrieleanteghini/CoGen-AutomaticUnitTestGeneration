@@ -1,0 +1,67 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+import java.util.*;
+
+public class modifyTableCommentByMapTest {
+
+    private SysMysqlCreateTableManagerImpl createTableManager;
+
+    @BeforeEach
+    public void setUp() {
+        createTableManager = new SysMysqlCreateTableManagerImpl();
+    }
+
+    @Test
+    public void testModifyTableCommentByMap() {
+        Map<String, TableConfig> modifyTableCommentMap = new HashMap<>(); // create your test data here
+
+        // Your test assertions here
+
+        createTableManager.modifyTableCommentByMap(modifyTableCommentMap);
+
+        // Additional assertions or verifications if necessary
+    }
+
+    @Test
+    public void testModifyTableCommentByMapEmptyMap() {
+        Map<String, TableConfig> modifyTableCommentMap = new HashMap<>();
+
+        createTableManager.modifyTableCommentByMap(modifyTableCommentMap);
+    }
+
+    @Test
+    public void testModifyTableCommentByMapSingleTable() {
+        Map<String, TableConfig> modifyTableCommentMap = new HashMap<>();
+        TableConfig tableConfig = new TableConfig();
+        tableConfig.setMap(Map.of("property1", "value1", "property2", "value2"));
+        modifyTableCommentMap.put("table1", tableConfig);
+
+        createTableManager.modifyTableCommentByMap(modifyTableCommentMap);
+    }
+
+    @Test
+    public void testModifyTableCommentByMapMultipleTables() {
+        Map<String, TableConfig> modifyTableCommentMap = new HashMap<>();
+        TableConfig table1Config = new TableConfig();
+        table1Config.setMap(Map.of("property1", "value1", "property2", "value2"));
+        modifyTableCommentMap.put("table1", table1Config);
+        TableConfig table2Config = new TableConfig();
+        table2Config.setMap(Map.of("property3", "value3", "property4", "value4"));
+        modifyTableCommentMap.put("table2", table2Config);
+
+        createTableManager.modifyTableCommentByMap(modifyTableCommentMap);
+    }
+
+    @Test
+    public void testModifyTableCommentByMapNullValueInMap() {
+        Map<String, TableConfig> modifyTableCommentMap = new HashMap<>();
+        TableConfig tableConfig = new TableConfig();
+        tableConfig.setMap(Map.of("property1", null));
+        modifyTableCommentMap.put("table1", tableConfig);
+
+        createTableManager.modifyTableCommentByMap(modifyTableCommentMap);
+    }
+}

@@ -1,0 +1,35 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class hasIgnoreTableAnnotationTest {
+
+    @Test
+    public void testHasIgnoreTableAnnotation_ReturnsTrue() {
+        Class<?> clasz = SomeClass.class;
+        boolean result = ColumnUtils.hasIgnoreTableAnnotation(clasz);
+        assertTrue(result);
+    }
+
+    @Test
+    public void testHasIgnoreTableAnnotation_ReturnsFalse() {
+        Class<?> clasz = AnotherClass.class;
+        boolean result = ColumnUtils.hasIgnoreTableAnnotation(clasz);
+        assertFalse(result);
+    }
+
+    @Test
+    public void testHasIgnoreTableAnnotation_ReturnsFalseWhenAnnotationIsNull() {
+        Class<?> clasz = NoAnnotationClass.class;
+        boolean result = ColumnUtils.hasIgnoreTableAnnotation(clasz);
+        assertFalse(result);
+    }
+
+    @Test
+    public void testHasIgnoreTableAnnotation_ReturnsFalseWhenAnnotationIsNotIgnoreTable() {
+        Class<?> clasz = SomeOtherAnnotationClass.class;
+        boolean result = ColumnUtils.hasIgnoreTableAnnotation(clasz);
+        assertFalse(result);
+    }
+}

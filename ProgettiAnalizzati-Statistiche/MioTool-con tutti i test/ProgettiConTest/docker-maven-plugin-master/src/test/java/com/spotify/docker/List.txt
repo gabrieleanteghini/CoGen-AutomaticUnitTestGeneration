@@ -1,0 +1,5 @@
+package com.spotify.docker;
+
+public class List<T> {
+
+}

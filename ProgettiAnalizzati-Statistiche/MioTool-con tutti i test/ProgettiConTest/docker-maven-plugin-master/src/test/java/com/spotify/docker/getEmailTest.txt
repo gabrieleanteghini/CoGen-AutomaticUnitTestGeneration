@@ -1,0 +1,100 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class getEmailTest {
+
+    @Test
+    public void testGetEmailWithEmailNode() {
+        // Setup
+        Server server = new Server();
+        Xpp3Dom configuration = new Xpp3Dom("configuration");
+        Xpp3Dom emailNode = new Xpp3Dom("email");
+        emailNode.setValue("test@example.com");
+        configuration.addChild(emailNode);
+        server.setConfiguration(configuration);
+
+        // Execute
+        ClassName className = new ClassName();
+        String result = className.getEmail(server);
+
+        // Verify
+        assertEquals("test@example.com", result);
+    }
+
+    @Test
+    public void testGetEmailWithoutEmailNode() {
+        // Setup
+        Server server = new Server();
+        Xpp3Dom configuration = new Xpp3Dom("configuration");
+        server.setConfiguration(configuration);
+
+        // Execute
+        ClassName className = new ClassName();
+        String result = className.getEmail(server);
+
+        // Verify
+        assertNull(result);
+    }
+
+    @Test
+    public void testGetEmailWithEmptyEmailNode() {
+        // Setup
+        Server server = new Server();
+        Xpp3Dom configuration = new Xpp3Dom("configuration");
+        Xpp3Dom emailNode = new Xpp3Dom("email");
+        emailNode.setValue("");
+        configuration.addChild(emailNode);
+        server.setConfiguration(configuration);
+
+        // Execute
+        ClassName className = new ClassName();
+        String result = className.getEmail(server);
+
+        // Verify
+        assertEquals("", result);
+    }
+
+    @Test
+    public void testGetEmailWithNullConfiguration() {
+        // Setup
+        Server server = new Server();
+        server.setConfiguration(null);
+
+        // Execute
+        ClassName className = new ClassName();
+        String result = className.getEmail(server);
+
+        // Verify
+        assertNull(result);
+    }
+
+    @Test
+    public void testGetEmailWithNullEmailNode() {
+        // Setup
+        Server server = new Server();
+        Xpp3Dom configuration = new Xpp3Dom("configuration");
+        configuration.addChild(null);
+        server.setConfiguration(configuration);
+
+        // Execute
+        ClassName className = new ClassName();
+        String result = className.getEmail(server);
+
+        // Verify
+        assertNull(result);
+    }
+}

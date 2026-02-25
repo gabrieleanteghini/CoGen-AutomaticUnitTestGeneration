@@ -1,0 +1,14 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+public class dropTableByNameTest {
+
+    @Test
+    void testDropTableByName() {
+        // your code
+    }
+
+}

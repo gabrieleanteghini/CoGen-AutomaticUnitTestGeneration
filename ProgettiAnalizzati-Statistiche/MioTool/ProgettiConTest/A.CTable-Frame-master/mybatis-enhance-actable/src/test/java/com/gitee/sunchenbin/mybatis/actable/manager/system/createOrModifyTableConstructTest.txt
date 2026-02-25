@@ -1,0 +1,50 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+import java.util.HashMap;
+import java.util.Map;
+
+public class createOrModifyTableConstructTest {
+
+    private SysMysqlCreateTableManagerImpl manager;
+
+    @BeforeEach
+    public void setUp() {
+        manager = new SysMysqlCreateTableManagerImpl();
+    }
+
+    @Test
+    public void testCreateOrModifyTableConstruct() {
+        Map<String, Map<String, TableConfig>> baseTableMap = new HashMap<>();
+        assertDoesNotThrow(() -> manager.createOrModifyTableConstruct(baseTableMap));
+    }
+
+    @Test
+    public void testCreateOrModifyTableConstruct_AddMode() {
+        Map<String, Map<String, TableConfig>> baseTableMap = new HashMap<>();
+        manager.setTableAuto("add");
+        assertDoesNotThrow(() -> manager.createOrModifyTableConstruct(baseTableMap));
+    }
+
+    @Test
+    public void testCreateOrModifyTableConstruct_AddIndexAndUnique() {
+        Map<String, Map<String, TableConfig>> baseTableMap = new HashMap<>();
+        manager.setTableAuto("modify");
+        assertDoesNotThrow(() -> manager.createOrModifyTableConstruct(baseTableMap));
+    }
+
+    @Test
+    public void testCreateOrModifyTableConstruct_RemoveFields() {
+        Map<String, Map<String, TableConfig>> baseTableMap = new HashMap<>();
+        manager.setTableAuto("modify");
+        assertDoesNotThrow(() -> manager.createOrModifyTableConstruct(baseTableMap));
+    }
+
+    @Test
+    public void testCreateOrModifyTableConstruct_ModifyFields() {
+        Map<String, Map<String, TableConfig>> baseTableMap = new HashMap<>();
+        manager.setTableAuto("modify");
+        assertDoesNotThrow(() -> manager.createOrModifyTableConstruct(baseTableMap));
+    }
+}

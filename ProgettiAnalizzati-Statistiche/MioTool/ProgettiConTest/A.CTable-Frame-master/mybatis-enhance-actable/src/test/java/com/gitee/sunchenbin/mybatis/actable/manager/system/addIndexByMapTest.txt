@@ -1,0 +1,113 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class addIndexByMapTest {
+
+    private SysMysqlCreateTableManagerImpl manager;
+    private Map<String, TableConfig> addIndexMap;
+
+    @BeforeEach
+    public void setup() {
+        manager = new SysMysqlCreateTableManagerImpl();
+        addIndexMap = new HashMap<>();
+    }
+
+    @Test
+    public void testAddIndexByMap_whenNoIndexMap_thenReturnNoAction() {
+        manager.addIndexByMap(addIndexMap);
+
+        // Add assertions here
+    }
+
+    @Test
+    public void testAddIndexByMap_whenIndexMapWithNoEntries_thenReturnNoAction() {
+        addIndexMap.put("table1", new TableConfig());
+
+        manager.addIndexByMap(addIndexMap);
+
+        // Add assertions here
+    }
+
+    @Test
+    public void testAddIndexByMap_whenIndexMapWithEntriesNoProperties_thenReturnNoAction() {
+        TableConfig tableConfig = new TableConfig();
+        tableConfig.getList().add(new CreateTableParam());
+
+        addIndexMap.put("table1", tableConfig);
+
+        manager.addIndexByMap(addIndexMap);
+
+        // Add assertions here
+    }
+
+    @Test
+    public void testAddIndexByMap_whenIndexMapWithEntriesWithPropertiesWithoutIndexName_thenReturnNoAction() {
+        CreateTableParam fieldProperties = new CreateTableParam();
+
+        TableConfig tableConfig = new TableConfig();
+        tableConfig.getList().add(fieldProperties);
+
+        addIndexMap.put("table1", tableConfig);
+
+        manager.addIndexByMap(addIndexMap);
+
+        // Add assertions here
+    }
+
+    @Test
+    public void testAddIndexByMap_whenIndexMapWithEntriesWithPropertiesWithIndexName_thenReturnSuccess() {
+        CreateTableParam fieldProperties = new CreateTableParam();
+        fieldProperties.setFiledIndexName("index1");
+
+        TableConfig tableConfig = new TableConfig();
+        tableConfig.getList().add(fieldProperties);
+
+        addIndexMap.put("table1", tableConfig);
+
+        manager.addIndexByMap(addIndexMap);
+
+        // Add assertions here
+    }
+
+    @Test
+    public void testAddIndexByMap_whenIndexMapWithMultipleTables_thenReturnSuccessForAllTables() {
+        CreateTableParam fieldProperties1 = new CreateTableParam();
+        fieldProperties1.setFiledIndexName("index1");
+
+        CreateTableParam fieldProperties2 = new CreateTableParam();
+        fieldProperties2.setFiledIndexName("index2");
+
+        TableConfig tableConfig1 = new TableConfig();
+        tableConfig1.getList().add(fieldProperties1);
+
+        TableConfig tableConfig2 = new TableConfig();
+        tableConfig2.getList().add(fieldProperties2);
+
+        addIndexMap.put("table1", tableConfig1);
+        addIndexMap.put("table2", tableConfig2);
+
+        manager.addIndexByMap(addIndexMap);
+
+        // Add assertions here
+    }
+
+    @Test
+    public void testAddIndexByMap_whenIndexMapWithEntriesWithInvalidIndexName_thenReturnNoAction() {
+        CreateTableParam fieldProperties = new CreateTableParam();
+        fieldProperties.setFiledIndexName("");
+
+        TableConfig tableConfig = new TableConfig();
+        tableConfig.getList().add(fieldProperties);
+
+        addIndexMap.put("table1", tableConfig);
+
+        manager.addIndexByMap(addIndexMap);
+
+        // Add assertions here
+    }
+}

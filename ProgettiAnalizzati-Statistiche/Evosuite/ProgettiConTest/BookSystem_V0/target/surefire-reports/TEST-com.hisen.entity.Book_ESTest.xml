@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.hisen.entity.Book_ESTest" time="0.146" tests="1" errors="1" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/Users/gabrieleanteghini/Desktop/CodiceCheVannoEvosuite/BookSystem_V0/target/test-classes:/Users/gabrieleanteghini/Desktop/CodiceCheVannoEvosuite/BookSystem_V0/target/classes:/Users/gabrieleanteghini/.m2/repository/junit/junit/4.12/junit-4.12.jar:/Users/gabrieleanteghini/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/Users/gabrieleanteghini/.m2/repository/ch/qos/logback/logback-classic/1.1.1/logback-classic-1.1.1.jar:/Users/gabrieleanteghini/.m2/repository/ch/qos/logback/logback-core/1.1.1/logback-core-1.1.1.jar:/Users/gabrieleanteghini/.m2/repository/org/slf4j/slf4j-api/1.7.6/slf4j-api-1.7.6.jar:/Users/gabrieleanteghini/.m2/repository/mysql/mysql-connector-java/5.1.37/mysql-connector-java-5.1.37.jar:/Users/gabrieleanteghini/.m2/repository/c3p0/c3p0/0.9.1.2/c3p0-0.9.1.2.jar:/Users/gabrieleanteghini/.m2/repository/org/mybatis/mybatis/3.3.0/mybatis-3.3.0.jar:/Users/gabrieleanteghini/.m2/repository/org/mybatis/mybatis-spring/1.2.3/mybatis-spring-1.2.3.jar:/Users/gabrieleanteghini/.m2/repository/taglibs/standard/1.1.2/standard-1.1.2.jar:/Users/gabrieleanteghini/.m2/repository/jstl/jstl/1.2/jstl-1.2.jar:/Users/gabrieleanteghini/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.5.4/jackson-databind-2.5.4.jar:/Users/gabrieleanteghini/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.5.0/jackson-annotations-2.5.0.jar:/Users/gabrieleanteghini/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.5.4/jackson-core-2.5.4.jar:/Users/gabrieleanteghini/.m2/repository/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-core/4.1.7.RELEASE/spring-core-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-beans/4.1.7.RELEASE/spring-beans-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-context/4.1.7.RELEASE/spring-context-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-aop/4.1.7.RELEASE/spring-aop-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/aopalliance/aopalliance/1.0/aopalliance-1.0.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-expression/4.1.7.RELEASE/spring-expression-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-jdbc/4.1.7.RELEASE/spring-jdbc-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-tx/4.1.7.RELEASE/spring-tx-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-web/4.1.7.RELEASE/spring-web-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-webmvc/4.1.7.RELEASE/spring-webmvc-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/org/evosuite/evosuite-standalone-runtime/1.0.6/evosuite-standalone-runtime-1.0.6.jar:"/>
+    <property name="java.vm.vendor" value="Homebrew"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://github.com/Homebrew/homebrew-core/issues"/>
+    <property name="os.name" value="Mac OS X"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="IT"/>
+    <property name="sun.boot.library.path" value="/opt/homebrew/Cellar/openjdk@17/17.0.12/libexec/openjdk.jdk/Contents/Home/lib"/>
+    <property name="sun.java.command" value="/Users/gabrieleanteghini/Desktop/CodiceCheVannoEvosuite/BookSystem_V0/target/surefire/surefirebooter-20240911104913301_3.jar /Users/gabrieleanteghini/Desktop/CodiceCheVannoEvosuite/BookSystem_V0/target/surefire 2024-09-11T10-49-13_236-jvmRun1 surefire-20240911104913301_1tmp surefire_0-20240911104913301_2tmp"/>
+    <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/Users/gabrieleanteghini/Desktop/CodiceCheVannoEvosuite/BookSystem_V0/target/test-classes:/Users/gabrieleanteghini/Desktop/CodiceCheVannoEvosuite/BookSystem_V0/target/classes:/Users/gabrieleanteghini/.m2/repository/junit/junit/4.12/junit-4.12.jar:/Users/gabrieleanteghini/.m2/repository/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar:/Users/gabrieleanteghini/.m2/repository/ch/qos/logback/logback-classic/1.1.1/logback-classic-1.1.1.jar:/Users/gabrieleanteghini/.m2/repository/ch/qos/logback/logback-core/1.1.1/logback-core-1.1.1.jar:/Users/gabrieleanteghini/.m2/repository/org/slf4j/slf4j-api/1.7.6/slf4j-api-1.7.6.jar:/Users/gabrieleanteghini/.m2/repository/mysql/mysql-connector-java/5.1.37/mysql-connector-java-5.1.37.jar:/Users/gabrieleanteghini/.m2/repository/c3p0/c3p0/0.9.1.2/c3p0-0.9.1.2.jar:/Users/gabrieleanteghini/.m2/repository/org/mybatis/mybatis/3.3.0/mybatis-3.3.0.jar:/Users/gabrieleanteghini/.m2/repository/org/mybatis/mybatis-spring/1.2.3/mybatis-spring-1.2.3.jar:/Users/gabrieleanteghini/.m2/repository/taglibs/standard/1.1.2/standard-1.1.2.jar:/Users/gabrieleanteghini/.m2/repository/jstl/jstl/1.2/jstl-1.2.jar:/Users/gabrieleanteghini/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.5.4/jackson-databind-2.5.4.jar:/Users/gabrieleanteghini/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.5.0/jackson-annotations-2.5.0.jar:/Users/gabrieleanteghini/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.5.4/jackson-core-2.5.4.jar:/Users/gabrieleanteghini/.m2/repository/javax/servlet/javax.servlet-api/3.1.0/javax.servlet-api-3.1.0.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-core/4.1.7.RELEASE/spring-core-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-beans/4.1.7.RELEASE/spring-beans-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-context/4.1.7.RELEASE/spring-context-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-aop/4.1.7.RELEASE/spring-aop-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/aopalliance/aopalliance/1.0/aopalliance-1.0.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-expression/4.1.7.RELEASE/spring-expression-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-jdbc/4.1.7.RELEASE/spring-jdbc-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-tx/4.1.7.RELEASE/spring-tx-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-web/4.1.7.RELEASE/spring-web-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/org/springframework/spring-webmvc/4.1.7.RELEASE/spring-webmvc-4.1.7.RELEASE.jar:/Users/gabrieleanteghini/.m2/repository/org/evosuite/evosuite-standalone-runtime/1.0.6/evosuite-standalone-runtime-1.0.6.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/Users/gabrieleanteghini"/>
+    <property name="user.language" value="it"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2024-07-16"/>
+    <property name="java.home" value="/opt/homebrew/Cellar/openjdk@17/17.0.12/libexec/openjdk.jdk/Contents/Home"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/Users/gabrieleanteghini/Desktop/CodiceCheVannoEvosuite/BookSystem_V0"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="surefire.real.class.path" value="/Users/gabrieleanteghini/Desktop/CodiceCheVannoEvosuite/BookSystem_V0/target/surefire/surefirebooter-20240911104913301_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.runtime.version" value="17.0.12+0"/>
+    <property name="user.name" value="gabrieleanteghini"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="14.6.1"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Homebrew"/>
+    <property name="localRepository" value="/Users/gabrieleanteghini/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/Homebrew/homebrew-core/issues"/>
+    <property name="java.io.tmpdir" value="/var/folders/4w/q7k4ts7s2_1043p_90drc9jh0000gn/T/"/>
+    <property name="java.version" value="17.0.12"/>
+    <property name="user.dir" value="/Users/gabrieleanteghini/Desktop/CodiceCheVannoEvosuite/BookSystem_V0"/>
+    <property name="os.arch" value="aarch64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/Users/gabrieleanteghini/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Homebrew"/>
+    <property name="java.vm.version" value="17.0.12+0"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+    <property name="socksNonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.class.version" value="61.0"/>
+  </properties>
+  <testcase name="initializationError" classname="com.hisen.entity.Book_ESTest" time="0.001">
+    <error message="Did not manage to automatically find tools.jar. Use -Dtools_jar_location=&lt;path&gt; property" type="java.lang.RuntimeException"><![CDATA[java.lang.RuntimeException: Did not manage to automatically find tools.jar. Use -Dtools_jar_location=<path> property
+	at org.evosuite.runtime.agent.ToolsJarLocator.getLoaderForToolsJar(ToolsJarLocator.java:105)
+	at org.evosuite.runtime.agent.AgentLoader.loadAgent(AgentLoader.java:82)
+	at org.evosuite.runtime.agent.InstrumentingAgent.initialize(InstrumentingAgent.java:101)
+	at org.evosuite.runtime.EvoRunner.getClass(EvoRunner.java:102)
+	at org.evosuite.runtime.EvoRunner.<init>(EvoRunner.java:77)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+	at org.junit.internal.builders.AnnotatedBuilder.buildRunner(AnnotatedBuilder.java:104)
+	at org.junit.internal.builders.AnnotatedBuilder.runnerForClass(AnnotatedBuilder.java:86)
+	at org.junit.runners.model.RunnerBuilder.safeRunnerForClass(RunnerBuilder.java:59)
+	at org.junit.internal.builders.AllDefaultPossibilitiesBuilder.runnerForClass(AllDefaultPossibilitiesBuilder.java:26)
+	at org.junit.runners.model.RunnerBuilder.safeRunnerForClass(RunnerBuilder.java:59)
+	at org.junit.internal.requests.ClassRequest.getRunner(ClassRequest.java:33)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:314)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]></error>
+    <system-out><![CDATA[10:49:13,511 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.groovy]
+10:49:13,511 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+10:49:13,511 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [file:/Users/gabrieleanteghini/Desktop/CodiceCheVannoEvosuite/BookSystem_V0/target/classes/logback.xml]
+10:49:13,575 |-INFO in ch.qos.logback.core.joran.action.AppenderAction - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+10:49:13,576 |-INFO in ch.qos.logback.core.joran.action.AppenderAction - Naming appender as [STDOUT]
+10:49:13,587 |-INFO in ch.qos.logback.core.joran.action.NestedComplexPropertyIA - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:49:13,599 |-INFO in ch.qos.logback.classic.joran.action.RootLoggerAction - Setting level of ROOT logger to DEBUG
+10:49:13,599 |-INFO in ch.qos.logback.core.joran.action.AppenderRefAction - Attaching appender named [STDOUT] to Logger[ROOT]
+10:49:13,600 |-INFO in ch.qos.logback.classic.joran.action.ConfigurationAction - End of configuration.
+10:49:13,600 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@1df82230 - Registering current configuration as safe fallback point
+10:49:13.604 [main] INFO  o.evosuite.runtime.agent.AgentLoader - dynamically loading javaagent
+10:49:13.610 [main] INFO  o.evosuite.runtime.agent.AgentLoader - Using JavaAgent in /Users/gabrieleanteghini/.m2/repository/org/evosuite/evosuite-standalone-runtime/1.0.6/evosuite-standalone-runtime-1.0.6.jar
+]]></system-out>
+  </testcase>
+</testsuite>

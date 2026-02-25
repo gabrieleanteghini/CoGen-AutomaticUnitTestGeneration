@@ -1,0 +1,49 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class getBuildLowerNameTest {
+
+    @Test
+    public void testGetBuildLowerName() {
+        String actual = ColumnUtils.getBuildLowerName("someName");
+        String expected = "some_name";
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testGetBuildLowerNameWithNull() {
+        String actual = ColumnUtils.getBuildLowerName(null);
+        String expected = null;
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testGetBuildLowerNameWithEmptyString() {
+        String actual = ColumnUtils.getBuildLowerName("");
+        String expected = "";
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testGetBuildLowerNameWithOneCharacter() {
+        String actual = ColumnUtils.getBuildLowerName("A");
+        String expected = "a";
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testGetBuildLowerNameWithDigits() {
+        String actual = ColumnUtils.getBuildLowerName("someName123");
+        String expected = "some_name123";
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testGetBuildLowerNameWithUnderscore() {
+        String actual = ColumnUtils.getBuildLowerName("some_Name");
+        String expected = "some__name";
+        assertEquals(expected, actual);
+    }
+}

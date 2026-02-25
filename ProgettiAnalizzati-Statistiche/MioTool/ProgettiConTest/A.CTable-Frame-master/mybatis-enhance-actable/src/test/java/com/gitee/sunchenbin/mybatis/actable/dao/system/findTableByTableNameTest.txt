@@ -1,0 +1,36 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class findTableByTableNameTest {
+
+    private CreateMysqlTablesMapper createMysqlTablesMapper;
+
+    // Initialize createMysqlTablesMapper before each test
+    @BeforeEach
+    public void setUp() {
+        createMysqlTablesMapper = new CreateMysqlTablesMapperImpl(); // Replace with the actual implementation of CreateMysqlTablesMapper
+    }
+
+    @Test
+    public void testFindTableByTableName() {
+        // Test case 1
+        String tableName1 = "table1";
+        SysMysqlTable result1 = createMysqlTablesMapper.findTableByTableName(tableName1);
+        assertNull(result1);
+        
+        // Test case 2
+        String tableName2 = "table2";
+        SysMysqlTable result2 = createMysqlTablesMapper.findTableByTableName(tableName2);
+        assertNull(result2);
+
+        // Add more test cases as needed
+        // ...
+
+        // Test case n
+        String tableNameN = "tableN";
+        SysMysqlTable resultN = createMysqlTablesMapper.findTableByTableName(tableNameN);
+        assertNull(resultN);
+    }
+}

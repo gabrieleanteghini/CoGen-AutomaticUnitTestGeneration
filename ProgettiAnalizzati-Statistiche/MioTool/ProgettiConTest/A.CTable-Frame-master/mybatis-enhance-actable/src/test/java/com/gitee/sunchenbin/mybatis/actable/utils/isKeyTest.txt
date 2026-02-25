@@ -1,0 +1,63 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class isKeyTest {
+
+    @Test
+    public void testIsKey_WithIsKeyAnnotation_ReturnsTrue() {
+        Field field = // provide a field with IsKey annotation
+        Class<?> clasz = // provide a class object
+        boolean result = ColumnUtils.isKey(field, clasz);
+        assertTrue(result);
+    }
+
+    @Test
+    public void testIsKey_WithColumnAnnotation_ReturnsTrue() {
+        Field field = // provide a field with Column annotation
+        Class<?> clasz = // provide a class object
+        boolean result = ColumnUtils.isKey(field, clasz);
+        assertTrue(result);
+    }
+
+    @Test
+    public void testIsKey_WithIdAnnotation_ReturnsTrue() {
+        Field field = // provide a field with Id annotation
+        Class<?> clasz = // provide a class object
+        boolean result = ColumnUtils.isKey(field, clasz);
+        assertTrue(result);
+    }
+
+    @Test
+    public void testIsKey_WithTableIdAnnotation_ReturnsTrue() {
+        Field field = // provide a field with TableId annotation
+        Class<?> clasz = // provide a class object
+        boolean result = ColumnUtils.isKey(field, clasz);
+        assertTrue(result);
+    }
+
+    @Test
+    public void testIsKey_WithoutKeyAnnotations_ReturnsFalse() {
+        Field field = // provide a field without any key annotations
+        Class<?> clasz = // provide a class object
+        boolean result = ColumnUtils.isKey(field, clasz);
+        assertFalse(result);
+    }
+
+    @Test
+    public void testIsKey_WithNullField_ReturnsFalse() {
+        Field field = null;
+        Class<?> clasz = // provide a class object
+        boolean result = ColumnUtils.isKey(field, clasz);
+        assertFalse(result);
+    }
+
+    @Test
+    public void testIsKey_WithInvalidClass_ReturnsFalse() {
+        Field field = // provide a field
+        Class<?> clasz = // provide an invalid class object
+        boolean result = ColumnUtils.isKey(field, clasz);
+        assertFalse(result);
+    }
+}

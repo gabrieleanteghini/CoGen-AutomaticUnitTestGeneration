@@ -1,0 +1,33 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+import org.springframework.core.type.filter.TypeFilter;
+
+public class addIncludeFilterTest {
+
+    @Test
+    public void testAddIncludeFilter() {
+        // create an instance of ClassScaner
+        ClassScaner classScaner = new ClassScaner();
+
+        // create a mock TypeFilter
+        TypeFilter mockIncludeFilter = new TypeFilter() {
+            @Override
+            public boolean match(MetadataReader metadataReader, MetadataReaderFactory metadataReaderFactory) throws IOException {
+                // mock implementation
+                return true;
+            }
+        };
+
+        // add the mock include filter
+        classScaner.addIncludeFilter(mockIncludeFilter);
+
+        // get the list of include filters
+        List<TypeFilter> includeFilters = classScaner.getIncludeFilters();
+
+        // check if the list contains the mock include filter
+        assertTrue(includeFilters.contains(mockIncludeFilter));
+    }
+
+}

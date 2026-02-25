@@ -1,0 +1,110 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class loadProfileTest {
+
+    private BuildMojo buildMojo;
+
+    @Before
+    public void setUp() {
+        buildMojo = new BuildMojo();
+    }
+
+    @Test
+    public void testLoadProfile_withNoDefaultProfileAndNoProfile_shouldNotUseAnyBuildProfile() {
+        assertDoesNotThrow(() -> buildMojo.loadProfile());
+        // Add assertions here
+    }
+
+    @Test
+    public void testLoadProfile_withDefaultProfile_shouldUseDefaultBuildProfile() {
+        // Set up test data here
+        assertDoesNotThrow(() -> buildMojo.loadProfile());
+        // Add assertions here
+    }
+
+    @Test
+    public void testLoadProfile_withProfile_shouldUseBuildProfile() {
+        // Set up test data here
+        assertDoesNotThrow(() -> buildMojo.loadProfile());
+        // Add assertions here
+    }
+
+    @Test
+    public void testLoadProfile_withInvalidResourceConfig_shouldThrowMojoExecutionException() {
+        // Set up test data here
+        assertThrows(MojoExecutionException.class, () -> buildMojo.loadProfile());
+    }
+
+
+    @Test
+    public void testLoadProfile_withMissingImageName_shouldSetDefaultImageName() {
+        // Set up test data here
+        assertDoesNotThrow(() -> buildMojo.loadProfile());
+        // Add assertions here
+    }
+
+    @Test
+    public void testLoadProfile_withMissingBaseImage_shouldSetDefaultBaseImage() {
+        // Set up test data here
+        assertDoesNotThrow(() -> buildMojo.loadProfile());
+        // Add assertions here
+    }
+
+    @Test
+    public void testLoadProfile_withMissingEntryPoint_shouldSetDefaultEntryPoint() {
+        // Set up test data here
+        assertDoesNotThrow(() -> buildMojo.loadProfile());
+        // Add assertions here
+    }
+
+    @Test
+    public void testLoadProfile_withMissingCmd_shouldSetDefaultCmd() {
+        // Set up test data here
+        assertDoesNotThrow(() -> buildMojo.loadProfile());
+        // Add assertions here
+    }
+
+    @Test
+    public void testLoadProfile_withMissingWorkdir_shouldSetDefaultWorkdir() {
+        // Set up test data here
+        assertDoesNotThrow(() -> buildMojo.loadProfile());
+        // Add assertions here
+    }
+
+    @Test
+    public void testLoadProfile_withMissingUser_shouldSetDefaultUser() {
+        // Set up test data here
+        assertDoesNotThrow(() -> buildMojo.loadProfile());
+        // Add assertions here
+    }
+
+    @Test
+    public void testLoadProfile_withMissingRunCommands_shouldNotAddToRunList() {
+        // Set up test data here
+        assertDoesNotThrow(() -> buildMojo.loadProfile());
+        // Add assertions here
+    }
+
+    @Test
+    public void testLoadProfile_withNoExposedPorts_shouldNotAddToExposesSet() {
+        // Set up test data here
+        assertDoesNotThrow(() -> buildMojo.loadProfile());
+        // Add assertions here
+    }
+
+}

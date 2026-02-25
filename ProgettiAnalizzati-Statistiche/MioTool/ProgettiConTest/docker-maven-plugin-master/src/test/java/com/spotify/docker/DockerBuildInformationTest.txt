@@ -1,0 +1,117 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class DockerBuildInformationTest {
+
+    @Test
+    public void testDockerBuildInformation() {
+        // Create a DockerBuildInformation object
+        DockerBuildInformation dockerBuildInformation = new DockerBuildInformation("image", log);
+
+        // Test that the image is set correctly
+        assertEquals("image", dockerBuildInformation.getImage());
+
+        // Test that the repo is null initially
+        assertNull(dockerBuildInformation.getRepo());
+
+        // Test that the commit is null initially
+        assertNull(dockerBuildInformation.getCommit());
+
+        // Test that the digest is null initially
+        assertNull(dockerBuildInformation.getDigest());
+
+        // Test setting the digest
+        dockerBuildInformation.setDigest("digest");
+        assertEquals("digest", dockerBuildInformation.getDigest());
+    }
+
+    @Test
+    public void testDockerBuildInformation_WithValidImageAndLog() {
+        // Create a DockerBuildInformation object
+        DockerBuildInformation dockerBuildInformation = new DockerBuildInformation("image", log);
+
+        // Test that the image is set correctly
+        assertEquals("image", dockerBuildInformation.getImage());
+
+        // Test that the repo is null initially
+        assertNull(dockerBuildInformation.getRepo());
+
+        // Test that the commit is null initially
+        assertNull(dockerBuildInformation.getCommit());
+
+        // Test that the digest is null initially
+        assertNull(dockerBuildInformation.getDigest());
+
+        // Test setting the digest
+        dockerBuildInformation.setDigest("digest");
+        assertEquals("digest", dockerBuildInformation.getDigest());
+    }
+
+    @Test
+    public void testDockerBuildInformation_WithValidImageAndNullLog() {
+        // Create a DockerBuildInformation object with null log
+        DockerBuildInformation dockerBuildInformation = new DockerBuildInformation("image", null);
+
+        // Test that the image is set correctly
+        assertEquals("image", dockerBuildInformation.getImage());
+
+        // Test that the repo is null initially
+        assertNull(dockerBuildInformation.getRepo());
+
+        // Test that the commit is null initially
+        assertNull(dockerBuildInformation.getCommit());
+
+        // Test that the digest is null initially
+        assertNull(dockerBuildInformation.getDigest());
+    }
+
+    @Test
+    public void testDockerBuildInformation_WithNullImageAndValidLog() {
+        // Create a DockerBuildInformation object with null image
+        DockerBuildInformation dockerBuildInformation = new DockerBuildInformation(null, log);
+
+        // Test that the image is null
+        assertNull(dockerBuildInformation.getImage());
+
+        // Test that the repo is null initially
+        assertNull(dockerBuildInformation.getRepo());
+
+        // Test that the commit is null initially
+        assertNull(dockerBuildInformation.getCommit());
+
+        // Test that the digest is null initially
+        assertNull(dockerBuildInformation.getDigest());
+    }
+
+    @Test
+    public void testDockerBuildInformation_WithNullImageAndNullLog() {
+        // Create a DockerBuildInformation object with null image and null log
+        DockerBuildInformation dockerBuildInformation = new DockerBuildInformation(null, null);
+
+        // Test that the image is null
+        assertNull(dockerBuildInformation.getImage());
+
+        // Test that the repo is null initially
+        assertNull(dockerBuildInformation.getRepo());
+
+        // Test that the commit is null initially
+        assertNull(dockerBuildInformation.getCommit());
+
+        // Test that the digest is null initially
+        assertNull(dockerBuildInformation.getDigest());
+    }
+}

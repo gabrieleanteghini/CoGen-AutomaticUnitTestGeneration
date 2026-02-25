@@ -1,0 +1,70 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.common;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class searchCountTest {
+
+    private BaseMysqlCRUDMapper mapper;
+
+    @BeforeEach
+    public void setUp() {
+        mapper = new BaseMysqlCRUDMapperImpl();
+    }
+
+    @Test
+    public void testSearchCount() {
+        // Prepare test data
+        Map<Object, Object> tableMap = new HashMap<>();
+        // Add test data to tableMap
+
+        // Perform the searchCount operation
+        int result = mapper.searchCount(tableMap);
+
+        // Verify the result
+        assertEquals(expectedResult, result);
+    }
+
+    @Test
+    public void testSearchCountWithEmptyTableMap() {
+        // Prepare an empty tableMap
+        Map<Object, Object> tableMap = new HashMap<>();
+
+        // Perform the searchCount operation
+        int result = mapper.searchCount(tableMap);
+
+        // Verify that the result is 0
+        assertEquals(0, result);
+    }
+
+    @Test
+    public void testSearchCountWithNonEmptyTableMap() {
+        // Prepare a non-empty tableMap with test data
+        Map<Object, Object> tableMap = new HashMap<>();
+        // Add test data to tableMap
+
+        // Perform the searchCount operation
+        int result = mapper.searchCount(tableMap);
+
+        // Verify the expected result
+        // ...
+        // Add assertions to verify the expected result
+        // ...
+
+        // Example assertion
+        assertEquals(expectedResult, result);
+    }
+
+    @Test
+    public void testSearchCountWithNullTableMap() {
+        // Prepare a null tableMap
+        Map<Object, Object> tableMap = null;
+
+        // Perform the searchCount operation
+        // This should throw a NullPointerException
+        assertThrows(NullPointerException.class, () -> mapper.searchCount(tableMap));
+    }
+}

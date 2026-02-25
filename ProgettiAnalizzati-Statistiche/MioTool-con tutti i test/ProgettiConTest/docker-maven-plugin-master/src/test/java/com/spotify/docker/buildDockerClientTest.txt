@@ -1,0 +1,93 @@
+
+package com.spotify.docker;
+
+import org.apache.maven.plugin.MojoExecutionException;
+import java.util.Optional;
+
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class buildDockerClientTest {
+
+    private YourClass yourClass;
+
+    @Before
+    public void setUp() {
+        yourClass = new YourClass();
+    }
+
+    @Test
+    public void testBuildDockerClient() throws DockerCertificateException, MojoExecutionException {
+        YourClass yourClassMock = mock(YourClass.class);
+        DefaultDockerClient.Builder builder = mock(DefaultDockerClient.Builder.class);
+        DockerCertificatesStore certs = mock(DockerCertificatesStore.class);
+
+        when(yourClassMock.getBuilder()).thenReturn(builder);
+        when(yourClassMock.rawDockerHost()).thenReturn("http://localhost:8080");
+        when(yourClassMock.dockerCertificates()).thenReturn(Optional.of(certs));
+        when(certs.isPresent()).thenReturn(true);
+        when(builder.dockerCertificates(certs)).thenReturn(builder);
+        when(yourClassMock.authSupplier()).thenReturn(null);
+        when(builder.build()).thenReturn(mock(YourDockerClient.class));
+
+        DockerClient client = yourClassMock.buildDockerClient();
+
+        // Add your assertions here
+    }
+
+    // Generated tests:
+
+    @Test
+    public void testBuildDockerClientWithNoDockerHost() throws DockerCertificateException, MojoExecutionException {
+        YourClass yourClassMock = mock(YourClass.class);
+        DefaultDockerClient.Builder builder = mock(DefaultDockerClient.Builder.class);
+        DockerCertificatesStore certs = mock(DockerCertificatesStore.class);
+
+        when(yourClassMock.getBuilder()).thenReturn(builder);
+        when(yourClassMock.rawDockerHost()).thenReturn("");
+        when(yourClassMock.dockerCertificates()).thenReturn(Optional.of(certs));
+        when(certs.isPresent()).thenReturn(true);
+        when(builder.dockerCertificates(certs)).thenReturn(builder);
+        when(yourClassMock.authSupplier()).thenReturn(null);
+        when(builder.build()).thenReturn(mock(YourDockerClient.class));
+
+        DockerClient client = yourClassMock.buildDockerClient();
+
+        // Add your assertions here
+    }
+
+    @Test
+    public void testBuildDockerClientWithNoCertificates() throws DockerCertificateException, MojoExecutionException {
+        YourClass yourClassMock = mock(YourClass.class);
+        DefaultDockerClient.Builder builder = mock(DefaultDockerClient.Builder.class);
+
+        when(yourClassMock.getBuilder()).thenReturn(builder);
+        when(yourClassMock.rawDockerHost()).thenReturn("http://localhost:8080");
+        when(yourClassMock.dockerCertificates()).thenReturn(Optional.empty());
+        when(builder.build()).thenReturn(mock(YourDockerClient.class));
+
+        DockerClient client = yourClassMock.buildDockerClient();
+
+        // Add your assertions here
+    }
+
+    // Merge code
+    @Test
+    public void mergeCode() {
+        // Add your merge code here
+    }
+}

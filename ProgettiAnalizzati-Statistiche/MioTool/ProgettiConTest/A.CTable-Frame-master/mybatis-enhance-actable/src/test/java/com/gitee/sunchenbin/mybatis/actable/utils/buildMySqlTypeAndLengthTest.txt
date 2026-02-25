@@ -1,0 +1,64 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class buildMySqlTypeAndLengthTest {
+
+    @Test
+    public void testBuildMySqlTypeAndLength() {
+        // Test case 1
+        Field field1 = new Field();
+        String type1 = "varchar";
+        int length1 = 100;
+        int decimalLength1 = 0;
+        MySqlTypeAndLength result1 = ColumnUtils.buildMySqlTypeAndLength(field1, type1, length1, decimalLength1);
+        assertEquals(100, result1.getLength());
+        assertEquals(0, result1.getDecimalLength());
+
+        // Test case 2
+        Field field2 = new Field();
+        String type2 = "int";
+        int length2 = 255;
+        int decimalLength2 = 2;
+        MySqlTypeAndLength result2 = ColumnUtils.buildMySqlTypeAndLength(field2, type2, length2, decimalLength2);
+        assertEquals(255, result2.getLength());
+        assertEquals(2, result2.getDecimalLength());
+
+        // Test case 3
+        Field field3 = new Field();
+        String type3 = "varchar";
+        int length3 = 255;
+        int decimalLength3 = 0;
+        MySqlTypeAndLength result3 = ColumnUtils.buildMySqlTypeAndLength(field3, type3, length3, decimalLength3);
+        assertEquals(255, result3.getLength());
+        assertEquals(0, result3.getDecimalLength());
+
+        // Test case 4
+        Field field4 = new Field();
+        String type4 = "unknownType";
+        int length4 = 100;
+        int decimalLength4 = 0;
+        assertThrows(RuntimeException.class, () -> {
+            ColumnUtils.buildMySqlTypeAndLength(field4, type4, length4, decimalLength4);
+        });
+
+        // Test case 5
+        Field field5 = new Field();
+        String type5 = "varchar";
+        int length5 = 50;
+        int decimalLength5 = 0;
+        MySqlTypeAndLength result5 = ColumnUtils.buildMySqlTypeAndLength(field5, type5, length5, decimalLength5);
+        assertEquals(50, result5.getLength());
+        assertEquals(0, result5.getDecimalLength());
+
+        // Test case 6
+        Field field6 = new Field();
+        String type6 = "varchar";
+        int length6 = 255;
+        int decimalLength6 = 2;
+        MySqlTypeAndLength result6 = ColumnUtils.buildMySqlTypeAndLength(field6, type6, length6, decimalLength6);
+        assertEquals(255, result6.getLength());
+        assertEquals(2, result6.getDecimalLength());
+    }
+}

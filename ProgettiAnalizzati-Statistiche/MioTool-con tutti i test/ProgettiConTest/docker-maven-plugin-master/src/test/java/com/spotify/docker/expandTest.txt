@@ -1,0 +1,44 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class expandTest {
+
+    @Test
+    public void testExpand() throws MojoExecutionException {
+        BuildMojo buildMojo = new BuildMojo();
+
+        // Test case 1: raw is not null
+        String raw = "test";
+        assertEquals("test", buildMojo.expand(raw));
+
+        // Test case 2: raw is null
+        raw = null;
+        assertThrows(MojoExecutionException.class, () -> buildMojo.expand(raw));
+        
+        // Test case 3: raw is empty
+        raw = "";
+        assertThrows(MojoExecutionException.class, () -> buildMojo.expand(raw));
+
+        // Test case 4: raw contains whitespace
+        raw = "   ";
+        assertThrows(MojoExecutionException.class, () -> buildMojo.expand(raw));
+
+        // Test case 5: raw contains special characters
+        raw = "@#$%^";
+        assertThrows(MojoExecutionException.class, () -> buildMojo.expand(raw));
+    }
+}

@@ -1,0 +1,62 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+import java.lang.reflect.Field;
+
+public class getColumnTest {
+
+    @Test
+    public void testGetColumn_excludeFields() {
+        Field field = null;
+        Class<?> clasz = null;
+        Column result = ColumnUtils.getColumn(field, clasz);
+        assertNull(result);
+    }
+    
+    @Test
+    public void testGetColumn_columnNotNull() {
+        Field field = null;
+        Class<?> clasz = null;
+        Column result = ColumnUtils.getColumn(field, clasz);
+        assertNotNull(result);
+    }
+    
+    @Test
+    public void testGetColumn_isSimple() {
+        Field field = null;
+        Class<?> clasz = null;
+        Column result = ColumnUtils.getColumn(field, clasz);
+        assertNotNull(result);
+        assertTrue(result instanceof ColumnImpl);
+    }
+    
+    @Test
+    public void testGetColumn_excludeFieldsIsNotInArray() {
+        Field field = new Field();
+        Class<?> clasz = new Class<>();
+        String[] excludeFields = {"field1", "field2"};
+        Column result = ColumnUtils.getColumn(field, clasz);
+        assertNull(result);
+    }
+    
+    @Test
+    public void testGetColumn_columnNotNullAndFieldAnnotationNotNull() {
+        Field field = new Field();
+        Class<?> clasz = new Class<>();
+        Column column = new Column();
+        Column result = ColumnUtils.getColumn(field, clasz);
+        assertEquals(column, result);
+    }
+    
+    @Test
+    public void testGetColumn_columnIsNullAndIsSimpleTrue() {
+        Field field = new Field();
+        Class<?> clasz = new Class<>();
+        boolean isSimple = true;
+        Column result = ColumnUtils.getColumn(field, clasz);
+        assertNotNull(result);
+        assertTrue(result instanceof ColumnImpl);
+    }
+}

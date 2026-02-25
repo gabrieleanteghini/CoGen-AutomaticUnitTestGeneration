@@ -1,0 +1,45 @@
+package com.spotify.docker;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+import com.spotify.docker.messages.ProgressDetail;
+
+public class progressTest {
+
+  @Test
+  public void testProgress() {
+    ProgressMessage message1 = new ProgressMessage("update", null, null, 50L, 100L);
+    ProgressHandler delegate1 = new DummyProgressHandler();
+    Utils.ProgressHandler handler1 = new Utils.DigestExtractingProgressHandler(delegate1);
+    assertDoesNotThrow(() -> handler1.progress(message1));
+    assertNull(handler1.digest());
+
+    ProgressMessage message2 = new ProgressMessage("update", "digest123", null, 50L, 100L);
+    ProgressHandler delegate2 = new DummyProgressHandler();
+    Utils.ProgressHandler handler2 = new Utils.DigestExtractingProgressHandler(delegate2);
+    assertDoesNotThrow(() -> handler2.progress(message2));
+    assertEquals("digest123", handler2.digest());
+
+    ProgressMessage message3 = new ProgressMessage("update", "digest123", null, 50L, 100L);
+    ProgressHandler delegate3 = new DummyProgressHandler();
+    Utils.ProgressHandler handler3 = new Utils.DigestExtractingProgressHandler(delegate3);
+    assertDoesNotThrow(() -> handler3.progress(message3));
+    assertEquals("digest123", handler3.digest());
+
+    ProgressDetail progressDetail = new ProgressDetail(50L, 100L, 50L, 50L, 50L);
+    ProgressMessage message4 = new ProgressMessage("update", null, progressDetail, 50L, 100L);
+    ProgressHandler delegate4 = new DummyProgressHandler();
+    Utils.ProgressHandler handler4 = new Utils.DigestExtractingProgressHandler(delegate4);
+    assertDoesNotThrow(() -> handler4.progress(message4));
+    assertNull(handler4.digest());
+
+    // Add more test cases as needed
+  }
+
+  private static class DummyProgressHandler implements Utils.ProgressHandler {
+    @Override
+    public void progress(final ProgressMessage message) throws DockerException {
+      // do nothing
+    }
+  }
+}

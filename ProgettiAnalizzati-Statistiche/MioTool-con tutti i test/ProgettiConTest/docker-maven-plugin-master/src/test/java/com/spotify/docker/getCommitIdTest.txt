@@ -1,0 +1,130 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import static org.mockito.Mockito.*;
+
+import org.apache.maven.plugin.MojoExecutionException;
+import org.eclipse.jgit.api.Status;
+import org.eclipse.jgit.api.errors.GitAPIException;
+import org.eclipse.jgit.lib.ObjectId;
+import org.eclipse.jgit.lib.Ref;
+import org.eclipse.jgit.lib.Repository;
+
+import java.io.IOException;
+
+public class getCommitIdTest {
+
+    private Repository mockRepo;
+    private Git git;
+
+    @Before
+    public void setup() throws IOException {
+        mockRepo = mock(Repository.class);
+        git = new Git();
+        git.setRepo(mockRepo);
+    }
+
+    @Test
+    public void testGetCommitId_WithRepo_ReturnsCommitId() throws GitAPIException, IOException, MojoExecutionException {
+        ObjectId mockHead = mock(ObjectId.class);
+        org.eclipse.jgit.api.Git mockGit = mock(org.eclipse.jgit.api.Git.class);
+        Ref mockGitTag = mock(Ref.class);
+        Status mockStatus = mock(Status.class);
+
+        when(mockRepo.resolve("HEAD")).thenReturn(mockHead);
+        when(mockHead.getName()).thenReturn("abcdefg12345");
+        when(mockRepo.close()).thenReturn(null);
+        when(mockGit.tagList().call()).thenReturn(java.util.Collections.singletonList(mockGitTag));
+        when(mockGitTag.getObjectId()).thenReturn(mockHead);
+        when(mockGitTag.getName()).thenReturn("refs/tags/v1.0");
+        when(mockGit.status().call()).thenReturn(mockStatus);
+        when(mockStatus.hasUncommittedChanges()).thenReturn(false);
+
+        String result = git.getCommitId();
+
+        assertEquals("abcdefg1.v1.0", result);
+        verify(mockRepo).close();
+        verify(mockGit).tagList();
+        verify(mockGit).close();
+        verify(mockGit).status();
+    }
+
+    @Test
+    public void testGetCommitId_WithoutRepo_ThrowsMojoExecutionException() throws GitAPIException, IOException, MojoExecutionException {
+        git.setRepo(null);
+
+        assertThrows(MojoExecutionException.class, () -> {
+            git.getCommitId();
+        });
+    }
+
+    @Test
+    public void testGetCommitId_WithModifiedStatus_AppendsDirtyToCommitId() throws GitAPIException, IOException, MojoExecutionException {
+        ObjectId mockHead = mock(ObjectId.class);
+        org.eclipse.jgit.api.Git mockGit = mock(org.eclipse.jgit.api.Git.class);
+        Ref mockGitTag = mock(Ref.class);
+        Status mockStatus = mock(Status.class);
+
+        when(mockRepo.resolve("HEAD")).thenReturn(mockHead);
+        when(mockHead.getName()).thenReturn("abcdefg12345");
+        when(mockRepo.close()).thenReturn(null);
+        when(mockGit.tagList().call()).thenReturn(java.util.Collections.singletonList(mockGitTag));
+        when(mockGitTag.getObjectId()).thenReturn(mockHead);
+        when(mockGitTag.getName()).thenReturn("refs/tags/v1.0");
+        when(mockGit.status().call()).thenReturn(mockStatus);
+        when(mockStatus.hasUncommittedChanges()).thenReturn(true);
+
+        String result = git.getCommitId();
+
+        assertEquals("abcdefg1.v1.0.DIRTY", result);
+        verify(mockRepo).close();
+        verify(mockGit).tagList();
+        verify(mockGit).close();
+        verify(mockGit).status();
+    }
+
+    @Test
+    public void testGetCommitId_WithoutLatestCommit_ReturnsNull() throws GitAPIException, IOException, MojoExecutionException {
+        ObjectId mockHead = mock(ObjectId.class);
+        org.eclipse.jgit.api.Git mockGit = mock(org.eclipse.jgit.api.Git.class);
+
+        when(mockRepo.resolve("HEAD")).thenReturn(null);
+        when(mockHead.getName()).thenReturn(null);
+        when(mockRepo.close()).thenReturn(null);
+        when(mockGit.tagList().call()).thenReturn(java.util.Collections.singletonList(mockGitTag));
+
+        String result = git.getCommitId();
+
+        assertNull(result);
+        verify(mockRepo).close();
+    }
+
+    @Test
+    public void testGetCommitId_WithoutGitTags_ReturnsNull() throws GitAPIException, IOException, MojoExecutionException {
+        ObjectId mockHead = mock(ObjectId.class);
+        org.eclipse.jgit.api.Git mockGit = mock(org.eclipse.jgit.api.Git.class);
+
+        when(mockRepo.resolve("HEAD")).thenReturn(mockHead);
+        when(mockHead.getName()).thenReturn("abcdefg12345");
+        when(mockRepo.close()).thenReturn(null);
+        when(mockGit.tagList().call()).thenReturn(java.util.Collections.emptyList());
+
+        String result = git.getCommitId();
+
+        assertNull(result);
+        verify(mockRepo).close();
+    }
+}

@@ -1,0 +1,30 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.core.type.filter.TypeFilter;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class addExcludeFilterTest {
+    
+    @Test
+    void addExcludeFilter_ShouldAddExcludeFilterToList() {
+        // Arrange
+        ClassScaner classScaner = new ClassScaner();
+        TypeFilter excludeFilter = new CustomExcludeFilter();
+        
+        // Act
+        classScaner.addExcludeFilter(excludeFilter);
+        List<TypeFilter> excludeFilters = classScaner.getExcludeFilters();
+        
+        // Assert
+        assertEquals(1, excludeFilters.size());
+        assertEquals(excludeFilter, excludeFilters.get(0));
+    }
+    
+    private static class CustomExcludeFilter implements TypeFilter {
+        // Custom implementation of TypeFilter
+        // ...
+    }
+}

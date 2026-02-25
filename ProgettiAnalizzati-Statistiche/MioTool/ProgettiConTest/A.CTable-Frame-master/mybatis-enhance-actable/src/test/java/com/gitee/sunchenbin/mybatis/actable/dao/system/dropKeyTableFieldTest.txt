@@ -1,0 +1,32 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class dropKeyTableFieldTest {
+    
+    private CreateMysqlTablesMapper createMysqlTablesMapper;
+    
+    @BeforeEach
+    public void setUp() {
+        createMysqlTablesMapper = new CreateMysqlTablesMapperImpl();
+    }
+    
+    @Test
+    public void testDropKeyTableField() {
+        // Test case 1
+        Map<String, Object> tableMap1 = new HashMap<>();
+        // populate tableMap1 with required test data
+        createMysqlTablesMapper.dropKeyTableField(tableMap1);
+        // Add assertions
+        
+        // Test case 2
+        Map<String, Object> tableMap2 = new HashMap<>();
+        // populate tableMap2 with required test data
+        createMysqlTablesMapper.dropKeyTableField(tableMap2);
+        // Add assertions
+        
+        // Add more test cases as needed
+    }
+
+}

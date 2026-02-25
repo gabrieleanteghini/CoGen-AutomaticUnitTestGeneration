@@ -1,0 +1,102 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class matchesTest {
+
+    private ClassScaner classScaner;
+
+    @BeforeEach
+    public void setUp() {
+        classScaner = new ClassScaner();
+    }
+
+    @Test
+    public void testMatches_includeFiltersMatch_metadataReaderMatches() throws Exception {
+        // Arrange
+        // Mocking the inclusion filters
+        AnnotationTypeFilter filter1 = new AnnotationTypeFilter(MyAnnotation1.class);
+        classScaner.addIncludeFilter(filter1);
+
+        MetadataReader mockMetadataReader = createMockMetadataReader(true, false);
+
+        // Act
+        boolean result = classScaner.matches(mockMetadataReader);
+
+        // Assert
+        assertTrue(result);
+    }
+
+    @Test
+    public void testMatches_includeFiltersMatch_metadataReaderDoesNotMatch() throws Exception {
+        // Arrange
+        // Mocking the inclusion filters
+        AnnotationTypeFilter filter1 = new AnnotationTypeFilter(MyAnnotation1.class);
+        classScaner.addIncludeFilter(filter1);
+
+        MetadataReader mockMetadataReader = createMockMetadataReader(false, false);
+
+        // Act
+        boolean result = classScaner.matches(mockMetadataReader);
+
+        // Assert
+        assertFalse(result);
+    }
+
+    @Test
+    public void testMatches_excludeFiltersMatch_metadataReaderDoesNotMatch() throws Exception {
+        // Arrange
+        // Mocking the exclusion filters
+        AnnotationTypeFilter filter2 = new AnnotationTypeFilter(MyAnnotation2.class);
+        classScaner.addExcludeFilter(filter2);
+
+        MetadataReader mockMetadataReader = createMockMetadataReader(true, false);
+
+        // Act
+        boolean result = classScaner.matches(mockMetadataReader);
+
+        // Assert
+        assertFalse(result);
+    }
+
+    @Test
+    public void testMatches_includeAndExcludeFiltersDoNotMatch_metadataReaderDoesNotMatch() throws Exception {
+        // Arrange
+        // Mocking the inclusion filters
+        AnnotationTypeFilter filter1 = new AnnotationTypeFilter(MyAnnotation1.class);
+        classScaner.addIncludeFilter(filter1);
+
+        // Mocking the exclusion filters
+        AnnotationTypeFilter filter2 = new AnnotationTypeFilter(MyAnnotation2.class);
+        classScaner.addExcludeFilter(filter2);
+
+        MetadataReader mockMetadataReader = createMockMetadataReader(false, false);
+
+        // Act
+        boolean result = classScaner.matches(mockMetadataReader);
+
+        // Assert
+        assertFalse(result);
+    }
+
+    private MetadataReader createMockMetadataReader(boolean includeMatch, boolean excludeMatch) throws Exception {
+        MetadataReader mockMetadataReader = Mockito.mock(MetadataReader.class);
+        ClassMetadata classMetadata = Mockito.mock(ClassMetadata.class);
+        Mockito.when(classMetadata.getClassName()).thenReturn("com.example.MyClass");
+        Mockito.when(mockMetadataReader.getClassMetadata()).thenReturn(classMetadata);
+
+        MetadataReaderFactory mockMetadataReaderFactory = Mockito.mock(metadataReaderFactory.class);
+
+        for (TypeFilter tf : classScaner.includeFilters) {
+            Mockito.when(tf.match(mockMetadataReader, mockMetadataReaderFactory)).thenReturn(includeMatch);
+        }
+
+        for (TypeFilter tf : classScaner.excludeFilters) {
+            Mockito.when(tf.match(mockMetadataReader, mockMetadataReaderFactory)).thenReturn(excludeMatch);
+        }
+
+        return mockMetadataReader;
+    }
+
+}

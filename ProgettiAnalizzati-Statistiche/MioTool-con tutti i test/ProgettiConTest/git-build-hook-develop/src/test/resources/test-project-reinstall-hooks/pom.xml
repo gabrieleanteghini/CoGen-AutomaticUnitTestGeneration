@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.rudikershaw.gitbuildhook</groupId>
+  <artifactId>test-artifact</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+  <name>Test MyMojo</name>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>com.rudikershaw.gitbuildhook</groupId>
+        <artifactId>git-build-hook-maven-plugin</artifactId>
+        <version>3.6.0-SNAPSHOT</version>
+        <configuration>
+          <installHooks>
+            <pre-commit>hook-to-install.sh</pre-commit>
+            <commit-msg>com/rudikershaw/gitbuildhook/tests/cphooks/reinstall-hook-origional.sh</commit-msg>
+          </installHooks>
+        </configuration>
+        <dependencies>
+          <dependency>
+            <groupId>com.rudikershaw.gitbuildhook</groupId>
+            <artifactId>testing-cp-hooks</artifactId>
+            <version>1.2.3</version>
+          </dependency>
+        </dependencies>
+        <executions>
+          <execution>
+            <goals>
+              <goal>initialize</goal>
+              <goal>install</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -1,0 +1,122 @@
+package com.spotify.docker;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+import static org.junit.jupiter.api.Assertions.*;
+import org.mockito.Mockito;
+
+import java.io.IOException;
+
+public class updateGitInformationTest {
+    private DockerBuildInformation dockerBuildInformation;
+
+    @Before
+    public void setUp() {
+        dockerBuildInformation = new DockerBuildInformation("test-image", null); // pass null for Log since it's not used in the test
+    }
+
+    @Test
+    public void updateGitInformation_ShouldSetRepoAndCommit_WhenGitRepoIsValid() {
+        // Arrange
+        String expectedRepo = "https://github.com/example/repo.git";
+        String expectedCommit = "abcdef0123456789";
+
+        // Act
+        dockerBuildInformation.updateGitInformation(null); // pass null for Log since it's not used in the test
+
+        // Assert
+        assertEquals(expectedRepo, dockerBuildInformation.getRepo());
+        assertEquals(expectedCommit, dockerBuildInformation.getCommit());
+    }
+
+    @Test
+    public void updateGitInformation_ShouldNotSetRepoAndCommit_WhenGitRepoIsNull() {
+        // Arrange
+        String expectedRepo = null;
+        String expectedCommit = null;
+
+        // Act
+        dockerBuildInformation.updateGitInformation(null); // pass null for Log since it's not used in the test
+
+        // Assert
+        assertEquals(expectedRepo, dockerBuildInformation.getRepo());
+        assertEquals(expectedCommit, dockerBuildInformation.getCommit());
+    }
+
+    @Test
+    public void updateGitInformation_ShouldSetRepoToNullAndCommitToNull_WhenRepositoryIsNull() {
+        // Arrange
+        String expectedRepo = null;
+        String expectedCommit = null;
+        Log log = Mockito.mock(Log.class);
+        Mockito.when(log.error(Mockito.anyString(), Mockito.any(IOException.class))).thenThrow(new IOException());
+
+        // Act
+        DockerBuildInformation dockerBuildInformation = new DockerBuildInformation("test-image", log);
+
+        // Assert
+        assertNull(dockerBuildInformation.getRepo());
+        assertNull(dockerBuildInformation.getCommit());
+    }
+
+    @Test
+    public void updateGitInformation_ShouldSetRepoToNullAndCommitToNull_WhenReadingGitInformationThrowsIOException() {
+        // Arrange
+        String expectedRepo = null;
+        String expectedCommit = null;
+        Log log = Mockito.mock(Log.class);
+        Mockito.when(log.error(Mockito.anyString(), Mockito.any(IOException.class))).thenThrow(new IOException());
+
+        // Act
+        DockerBuildInformation dockerBuildInformation = new DockerBuildInformation("test-image", log);
+
+        // Assert
+        assertNull(dockerBuildInformation.getRepo());
+        assertNull(dockerBuildInformation.getCommit());
+    }
+
+    @Test
+    public void updateGitInformation_ShouldSetRepoAndCommitToNull_WhenRemoteConfigKeyDoesNotExist() {
+        // Arrange
+        String expectedRepo = null;
+        String expectedCommit = null;
+        Repository repo = Mockito.mock(Repository.class);
+        Config config = Mockito.mock(Config.class);
+        Mockito.when(repo.getConfig()).thenReturn(config);
+        Mockito.when(config.getString(Mockito.anyString(), Mockito.anyString(), Mockito.anyString())).thenReturn(null);
+        Git git = Mockito.mock(Git.class);
+        Mockito.when(git.getRepo()).thenReturn(repo);
+        DockerBuildInformation dockerBuildInformation = new DockerBuildInformation("test-image", null);
+
+        // Act
+        dockerBuildInformation.updateGitInformation(null);
+
+        // Assert
+        assertNull(dockerBuildInformation.getRepo());
+        assertNull(dockerBuildInformation.getCommit());
+    }
+
+    @Test
+    public void updateGitInformation_ShouldSetRepoToOriginURLAndCommitToHead_WhenGitInformationExists() throws IOException {
+        // Arrange
+        String expectedRepo = "https://github.com/example/repo.git";
+        String expectedCommit = "abcdef0123456789";
+        Repository repo = Mockito.mock(Repository.class);
+        Config config = Mockito.mock(Config.class);
+        Mockito.when(repo.getConfig()).thenReturn(config);
+        Mockito.when(config.getString(Mockito.anyString(), Mockito.anyString(), Mockito.anyString())).thenReturn("https://github.com/example/repo.git");
+        Git git = Mockito.mock(Git.class);
+        Mockito.when(git.getRepo()).thenReturn(repo);
+        ObjectId head = Mockito.mock(ObjectId.class);
+        Mockito.when(repo.resolve(Mockito.anyString())).thenReturn(head);
+        Mockito.when(head.getName()).thenReturn("abcdef0123456789");
+        DockerBuildInformation dockerBuildInformation = new DockerBuildInformation("test-image", null);
+
+        // Act
+        dockerBuildInformation.updateGitInformation(null);
+
+        // Assert
+        assertEquals(expectedRepo, dockerBuildInformation.getRepo());
+        assertEquals(expectedCommit, dockerBuildInformation.getCommit());
+    }
+}

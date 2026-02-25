@@ -1,0 +1,100 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+import java.lang.reflect.Field;
+import java.util.Arrays;
+
+public class hasColumnAnnotationTest {
+
+    @Test
+    public void testHasColumnAnnotation() throws NoSuchFieldException {
+        // Existing test cases
+        boolean result1 = ColumnUtils.hasColumnAnnotation(ColumnMock.class.getDeclaredField("field1"), ColumnMock.class);
+        assertTrue(result1);
+
+        boolean result2 = ColumnUtils.hasColumnAnnotation(ColumnMock.class.getDeclaredField("field2"), ColumnMock.class);
+        assertTrue(result2);
+
+        boolean result3 = ColumnUtils.hasColumnAnnotation(ColumnMock.class.getDeclaredField("field3"), ColumnMock.class);
+        assertFalse(result3);
+
+        boolean result4 = ColumnUtils.hasColumnAnnotation(ColumnMock.class.getDeclaredField("field4"), ColumnMock.class);
+        assertTrue(result4);
+
+        boolean result5 = ColumnUtils.hasColumnAnnotation(ColumnMock.class.getDeclaredField("field5"), ColumnMock.class);
+        assertTrue(result5);
+
+        boolean result6 = ColumnUtils.hasColumnAnnotation(ColumnMock.class.getDeclaredField("field6"), ColumnMock.class);
+        assertTrue(result6);
+
+        boolean result7 = ColumnUtils.hasColumnAnnotation(ColumnMock.class.getDeclaredField("field7"), ColumnMock.class);
+        assertTrue(result7);
+
+        boolean result8 = ColumnUtils.hasColumnAnnotation(ColumnMock.class.getDeclaredField("field8"), ColumnMock.class);
+        assertFalse(result8);
+
+        boolean result9 = ColumnUtils.hasColumnAnnotation(ColumnMock.class.getDeclaredField("field9"), ColumnMock.class);
+        assertFalse(result9);
+
+        boolean result10 = ColumnUtils.hasColumnAnnotation(ColumnMock.class.getDeclaredField("field10"), ColumnMock.class);
+        assertTrue(result10);
+        
+        // New test cases
+        boolean result11 = ColumnUtils.hasColumnAnnotation(ColumnMock.class.getDeclaredField("field11"), ColumnMock.class);
+        assertFalse(result11);
+        
+        boolean result12 = ColumnUtils.hasColumnAnnotation(ColumnMock.class.getDeclaredField("field12"), ColumnMock.class);
+        assertFalse(result12);
+        
+        boolean result13 = ColumnUtils.hasColumnAnnotation(ColumnMock.class.getDeclaredField("field13"), ColumnMock.class);
+        assertTrue(result13);
+        
+        boolean result14 = ColumnUtils.hasColumnAnnotation(ColumnMock.class.getDeclaredField("field14"), ColumnMock.class);
+        assertTrue(result14);
+    }
+
+public class hasColumnAnnotationTest {
+        @Column
+        String field1;
+
+        @javax.persistence.Column
+        String field2;
+
+        @TableField(exist = false)
+        String field3;
+
+        @TableField(exist = true)
+        String field4;
+
+        @IsKey
+        String field5;
+
+        @Id
+        String field6;
+
+        @TableId
+        String field7;
+
+        String field8;
+
+        @Column
+        String field9;
+
+        @Column(simple = true)
+        String field10;
+        
+        @Transient
+        String field11;
+        
+        @Deprecated
+        String field12;
+        
+        @Column
+        String field13;
+        
+        @TableField(exist = true)
+        String field14;
+    }
+}

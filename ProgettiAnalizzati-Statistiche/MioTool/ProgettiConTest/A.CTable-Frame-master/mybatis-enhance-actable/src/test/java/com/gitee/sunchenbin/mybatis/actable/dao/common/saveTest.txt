@@ -1,0 +1,30 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.common;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class saveTest {
+    
+    private BaseMysqlCRUDMapper mapper;
+    
+    // Setup method
+    @BeforeEach
+    public void setup() {
+        // Initialize the mapper instance
+        mapper = new BaseMysqlCRUDMapperImpl();
+    }
+    
+    @Test
+    public void testSave() {
+        // Create SaveOrUpdateDataCommand object
+        SaveOrUpdateDataCommand command = new SaveOrUpdateDataCommand();
+        // Set the required properties of command
+        
+        // Call the save() method of the mapper
+        mapper.save(command);
+        
+        // Add assertions to verify the expected behavior
+        
+    }
+    
+}

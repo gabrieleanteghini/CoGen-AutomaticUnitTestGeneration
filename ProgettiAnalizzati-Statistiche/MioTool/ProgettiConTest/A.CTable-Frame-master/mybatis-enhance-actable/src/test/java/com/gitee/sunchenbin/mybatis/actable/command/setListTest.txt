@@ -1,0 +1,29 @@
+package com.gitee.sunchenbin.mybatis.actable.command;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class setListTest {
+
+    @Test
+    public void testSetList() {
+        TableConfig tableConfig = new TableConfig();
+
+        // Test with null list
+        tableConfig.setList(null);
+        assertNull(tableConfig.getList());
+
+        // Test with empty list
+        tableConfig.setList(new ArrayList<Object>());
+        assertEquals(0, tableConfig.getList().size());
+
+        // Test with non-empty list
+        List<Object> list = new ArrayList<Object>();
+        list.add("item1");
+        list.add("item2");
+        tableConfig.setList(list);
+        assertEquals(2, tableConfig.getList().size());
+        assertTrue(tableConfig.getList().contains("item1"));
+        assertTrue(tableConfig.getList().contains("item2"));
+    }
+}

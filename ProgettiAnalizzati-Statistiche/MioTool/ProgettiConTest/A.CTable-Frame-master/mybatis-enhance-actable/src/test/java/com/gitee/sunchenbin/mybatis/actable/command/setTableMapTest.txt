@@ -1,0 +1,32 @@
+package com.gitee.sunchenbin.mybatis.actable.command;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class setTableMapTest {
+
+    private SaveOrUpdateDataCommand saveOrUpdateDataCommand;
+
+    @BeforeEach
+    public void setUp() {
+        saveOrUpdateDataCommand = new SaveOrUpdateDataCommand();
+    }
+
+    @Test
+    public void testSetTableMap() {
+        Map<Object, Map<Object, Object>> tableMap = new HashMap<>();
+        Map<Object, Object> innerMap1 = new HashMap<>();
+        innerMap1.put("key1", "value1");
+        innerMap1.put("key2", "value2");
+        tableMap.put("table1", innerMap1);
+
+        saveOrUpdateDataCommand.setTableMap(tableMap);
+
+        assertEquals(tableMap, saveOrUpdateDataCommand.getTableMap());
+    }
+
+    @AfterEach
+    public void tearDown() {
+        saveOrUpdateDataCommand = null;
+    }
+}

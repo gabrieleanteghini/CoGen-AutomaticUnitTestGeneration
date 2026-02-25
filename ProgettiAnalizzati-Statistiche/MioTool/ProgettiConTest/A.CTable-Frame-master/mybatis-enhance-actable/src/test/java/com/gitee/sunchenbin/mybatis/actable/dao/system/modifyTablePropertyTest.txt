@@ -1,0 +1,41 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class modifyTablePropertyTest {
+
+    private CreateMysqlTablesMapper createMysqlTablesMapper;
+
+    @BeforeEach
+    public void setUp() {
+        // Initialize createMysqlTablesMapper object
+    }
+
+    @Test
+    public void testModifyTableProperty() {
+        // Test case 1
+        // Set up input
+        Map<String, TableConfig> tableMap = new HashMap<>();
+        // Add necessary data to tableMap
+        
+        // Set up expected output
+        
+        // Verify the method call
+        createMysqlTablesMapper.modifyTableProperty(tableMap);
+        
+        // Assert the output matches the expected result
+        
+        // Test case 2
+        // Set up input
+        
+        // Set up expected output
+        
+        // Verify the method call
+        
+        // Assert the output matches the expected result
+        
+        // Add more test cases as needed
+
+    }
+}

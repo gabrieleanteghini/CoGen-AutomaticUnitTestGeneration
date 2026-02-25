@@ -1,0 +1,45 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class isRepositoryTest {
+    
+    private Git git;
+    
+    @Before
+    public void setUp() throws IOException {
+        git = new Git();
+    }
+    
+    @Test
+    public void testIsRepository_WhenRepositoryExists_ReturnTrue() {
+        assertNotNull(git);
+        assertTrue(git.isRepository());
+    }
+    
+    @Test
+    public void testIsRepository_WhenRepositoryDoesNotExist_ReturnFalse() throws IOException {
+        git.setRepo(null);
+        
+        assertFalse(git.isRepository());
+    }
+    
+    @AfterEach
+    public void tearDown() {
+        // Clean up any resources after each test
+        git = null;
+    }
+}

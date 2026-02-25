@@ -1,0 +1,32 @@
+package com.gitee.sunchenbin.mybatis.actable.command;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class setFiledUniqueValueTest {
+
+    @Test
+    public void testSetFiledUniqueValue() {
+        // Test case 1
+        CreateTableParam createTableParam = new CreateTableParam();
+        List<String> filedUniqueValue1 = new ArrayList<>();
+        filedUniqueValue1.add("value1");
+        filedUniqueValue1.add("value2");
+        createTableParam.setFiledUniqueValue(filedUniqueValue1);
+        assertEquals(filedUniqueValue1, createTableParam.getFiledUniqueValue());
+
+        // Test case 2
+        List<String> filedUniqueValue2 = new ArrayList<>();
+        filedUniqueValue2.add("value3");
+        filedUniqueValue2.add("value4");
+        createTableParam.setFiledUniqueValue(filedUniqueValue2);
+        assertEquals(filedUniqueValue2, createTableParam.getFiledUniqueValue());
+
+        // Test case 3
+        List<String> filedUniqueValue3 = new ArrayList<>();
+        filedUniqueValue3.add("value5");
+        filedUniqueValue3.add("value6");
+        createTableParam.setFiledUniqueValue(filedUniqueValue3);
+        assertEquals(filedUniqueValue3, createTableParam.getFiledUniqueValue());
+    }
+}

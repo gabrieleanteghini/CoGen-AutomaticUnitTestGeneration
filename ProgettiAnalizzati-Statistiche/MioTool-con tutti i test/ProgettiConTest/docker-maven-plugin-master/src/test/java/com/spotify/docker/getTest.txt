@@ -1,0 +1,59 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+import com.spotify.docker.client.messages.swarm.Config;
+
+public class getTest {
+
+    @Test
+    public void testGet() {
+        // Test case 1
+        String override1 = "override1";
+        Config config1 = new Config();
+        String path1 = "path1";
+        assertEquals(expectedResult, BuildMojo.get(override1, config1, path1));
+
+        // Test case 2
+        String override2 = "override2";
+        Config config2 = new Config();
+        String path2 = "path2";
+        assertEquals(expectedResult, BuildMojo.get(override2, config2, path2));
+
+        // Test case 3
+        String override3 = null;
+        Config config3 = null;
+        String path3 = null;
+        assertEquals(expectedResult, BuildMojo.get(override3, config3, path3));
+
+        // Test case 4: All parameters null
+        assertNull(BuildMojo.get(null, null, null));
+
+        // Test case 5: Override null, config and path not null
+        Config config4 = new Config();
+        String path4 = "path4";
+        assertEquals(expectedResult, BuildMojo.get(null, config4, path4));
+
+        // Test case 6: Override not null, config and path null
+        String override4 = "override4";
+        assertEquals(expectedResult, BuildMojo.get(override4, null, null));
+
+        // Test case 7: Override and config null, path not null
+        String path5 = "path5";
+        assertEquals(expectedResult, BuildMojo.get(null, null, path5));
+    }
+
+}

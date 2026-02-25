@@ -1,0 +1,81 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+import java.lang.reflect.Field;
+
+public class isAutoIncrementTest {
+
+    @Test
+    void testIsAutoIncrement_WithIsAutoIncrementAnnotation_ReturnsTrue() {
+        Field field = null;
+        Class<?> clasz = null;
+        boolean result = ColumnUtils.isAutoIncrement(field, clasz);
+        assertTrue(result);
+    }
+
+    @Test
+    void testIsAutoIncrement_WithColumnAnnotationAndAutoIncrementTrue_ReturnsTrue() {
+        Field field = null;
+        Class<?> clasz = null;
+        boolean result = ColumnUtils.isAutoIncrement(field, clasz);
+        assertTrue(result);
+    }
+
+    @Test
+    void testIsAutoIncrement_WithColumnAnnotationAndAutoIncrementFalse_ReturnsFalse() {
+        Field field = null;
+        Class<?> clasz = null;
+        boolean result = ColumnUtils.isAutoIncrement(field, clasz);
+        assertFalse(result);
+    }
+
+    @Test
+    void testIsAutoIncrement_WithoutColumnAnnotation_ReturnsFalse() {
+        Field field = null;
+        Class<?> clasz = null;
+        boolean result = ColumnUtils.isAutoIncrement(field, clasz);
+        assertFalse(result);
+    }
+
+    @Test
+    void testIsAutoIncrement_WithoutIsAutoIncrementAnnotation_ReturnsFalse() {
+        Field field = null;
+        Class<?> clasz = null;
+        boolean result = ColumnUtils.isAutoIncrement(field, clasz);
+        assertFalse(result);
+    }
+
+    @Test
+    void testIsAutoIncrement_WithIsAutoIncrementFieldAnnotation_ReturnsTrue() {
+        Field field = null;
+        Class<?> clasz = null;
+        boolean result = ColumnUtils.isAutoIncrement(field, clasz);
+        assertTrue(result);
+    }
+
+    @Test
+    void testIsAutoIncrement_WithColumnAnnotationAndAutoIncrementFieldTrue_ReturnsTrue() {
+        Field field = null;
+        Class<?> clasz = null;
+        boolean result = ColumnUtils.isAutoIncrement(field, clasz);
+        assertTrue(result);
+    }
+
+    @Test
+    void testIsAutoIncrement_WithColumnAnnotationAndAutoIncrementFieldFalse_ReturnsFalse() {
+        Field field = null;
+        Class<?> clasz = null;
+        boolean result = ColumnUtils.isAutoIncrement(field, clasz);
+        assertFalse(result);
+    }
+
+    @Test
+    void testIsAutoIncrement_WithoutColumnAnnotation_ReturnsFalse() {
+        Field field = null;
+        Class<?> clasz = null;
+        boolean result = ColumnUtils.isAutoIncrement(field, clasz);
+        assertFalse(result);
+    }
+}

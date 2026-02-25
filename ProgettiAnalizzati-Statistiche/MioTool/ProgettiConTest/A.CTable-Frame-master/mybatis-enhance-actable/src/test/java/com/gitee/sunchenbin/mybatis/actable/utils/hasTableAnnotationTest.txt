@@ -1,0 +1,86 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class hasTableAnnotationTest {
+
+    @Test
+    public void testHasTableAnnotation_NoAnnotationsPresent_ReturnsFalse() {
+        boolean result = ColumnUtils.hasTableAnnotation(TestClassWithoutAnnotations.class);
+        assertFalse(result);
+    }
+
+    @Test
+    public void testHasTableAnnotation_TableAnnotationPresent_ReturnsTrue() {
+        boolean result = ColumnUtils.hasTableAnnotation(TestClassWithTableAnnotation.class);
+        assertTrue(result);
+    }
+
+    @Test
+    public void testHasTableAnnotation_TableCommonAnnotationPresent_ReturnsTrue() {
+        boolean result = ColumnUtils.hasTableAnnotation(TestClassWithTableCommonAnnotation.class);
+        assertTrue(result);
+    }
+
+    @Test
+    public void testHasTableAnnotation_TableNameAnnotationPresent_ReturnsTrue() {
+        boolean result = ColumnUtils.hasTableAnnotation(TestClassWithTableNameAnnotation.class);
+        assertTrue(result);
+    }
+
+    @Test
+    public void testHasTableAnnotation_MultipleAnnotationsPresent_ReturnsTrue() {
+        boolean result = ColumnUtils.hasTableAnnotation(TestClassWithMultipleAnnotations.class);
+        assertTrue(result);
+    }
+    
+    @Test
+    public void testHasTableAnnotation_TableAnnotationDifferentPackages_ReturnsTrue() {
+        boolean result = ColumnUtils.hasTableAnnotation(TestClassWithTableAnnotationDifferentPackage.class);
+        assertTrue(result);
+    }
+    
+    @Test
+    public void testHasTableAnnotation_CustomAnnotationPresent_ReturnsTrue() {
+        boolean result = ColumnUtils.hasTableAnnotation(TestClassWithCustomAnnotation.class);
+        assertTrue(result);
+    }
+    
+    @Test
+    public void testHasTableAnnotation_AllAnnotationsPresent_ReturnsTrue() {
+        boolean result = ColumnUtils.hasTableAnnotation(TestClassWithAnnotations.class);
+        assertTrue(result);
+    }
+
+    @Table
+    private static class TestClassWithAnnotations {}
+
+    private static class TestClassWithoutAnnotations {}
+
+    @Table
+    private static class TestClassWithTableAnnotation {}
+
+    @javax.persistence.Table
+    private static class TestClassWithTableCommonAnnotation {}
+
+    @TableName
+    private static class TestClassWithTableNameAnnotation {}
+    
+    @Table
+    @javax.persistence.Table
+    private static class TestClassWithMultipleAnnotations {}
+    
+    @com.example.Table
+    private static class TestClassWithTableAnnotationDifferentPackage {}
+    
+    @CustomTable
+    private static class TestClassWithCustomAnnotation {}
+    
+    private static @interface Table {}
+    
+    private static @interface TableName {}
+    
+    private static @interface CustomTable {}
+
+}

@@ -1,0 +1,162 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class isNullTest {
+    
+    @Test
+    void testIsNull_ColumnIsNull_ReturnsTrue() {
+        // Arrange
+        Field field = getField();
+        Class<?> clasz = getClass();
+        
+        // Act
+        Boolean result = ColumnUtils.isNull(field, clasz);
+        
+        // Assert
+        assertTrue(result);
+    }
+
+    @Test
+    void testIsNull_ColumnIsNotNull_ReturnsFalse() {
+        // Arrange
+        Field field = getField();
+        Class<?> clasz = getClass();
+
+        // Act
+        Boolean result = ColumnUtils.isNull(field, clasz);
+
+        // Assert
+        assertFalse(result);
+    }
+
+    @Test
+    void testIsNull_FieldHasIsNotNullAnnotation_ReturnsFalse() {
+        // Arrange
+        Field field = getFieldWithIsNotNullAnnotation();
+        Class<?> clasz = getClass();
+
+        // Act
+        Boolean result = ColumnUtils.isNull(field, clasz);
+
+        // Assert
+        assertFalse(result);
+    }
+
+    @Test
+    void testIsNull_ColumnNotNullable_ReturnsFalse() {
+        // Arrange
+        Field field = getFieldWithColumnAnnotation();
+        Class<?> clasz = getClass();
+
+        // Act
+        Boolean result = ColumnUtils.isNull(field, clasz);
+
+        // Assert
+        assertFalse(result);
+    }
+
+    @Test
+    void testIsNull_ColumnNullable_ReturnsTrue() {
+        // Arrange
+        Field field = getFieldWithColumnCommonAnnotation();
+        Class<?> clasz = getClass();
+
+        // Act
+        Boolean result = ColumnUtils.isNull(field, clasz);
+
+        // Assert
+        assertTrue(result);
+    }
+    
+    @Test
+    void testIsNull_ColumnIsKey_ReturnsFalse() {
+        // Arrange
+        Field field = getFieldWithPrimaryKeyAnnotation();
+        Class<?> clasz = getClass();
+
+        // Act
+        Boolean result = ColumnUtils.isNull(field, clasz);
+
+        // Assert
+        assertFalse(result);
+    }
+
+    @Test
+    void testIsNull_ColumnIsNotNullable_ReturnsFalse() {
+        // Arrange
+        Field field = getFieldWithNotNullAnnotation();
+        Class<?> clasz = getClass();
+
+        // Act
+        Boolean result = ColumnUtils.isNull(field, clasz);
+
+        // Assert
+        assertFalse(result);
+    }
+
+    @Test
+    void testIsNull_ColumnWithColumnAnnotation_ReturnsTrue() {
+        // Arrange
+        Field field = getFieldWithColumnAnnotation();
+        Class<?> clasz = getClass();
+
+        // Act
+        Boolean result = ColumnUtils.isNull(field, clasz);
+
+        // Assert
+        assertTrue(result);
+    }
+
+    @Test
+    void testIsNull_ColumnWithColumnCommonAnnotation_ReturnsFalse() {
+        // Arrange
+        Field field = getFieldWithColumnCommonAnnotation();
+        Class<?> clasz = getClass();
+
+        // Act
+        Boolean result = ColumnUtils.isNull(field, clasz);
+
+        // Assert
+        assertFalse(result);
+    }
+    
+    // Helper methods
+    
+    private Field getField() {
+        // TODO: Create a Field object with desired properties
+        return null;
+    }
+    
+    private Field getFieldWithIsNotNullAnnotation() {
+        // TODO: Create a Field object with IsNotNull annotation
+        return null;
+    }
+
+    private Field getFieldWithColumnAnnotation() {
+        // TODO: Create a Field object with Column annotation
+        return null;
+    }
+
+    private Field getFieldWithColumnCommonAnnotation() {
+        // TODO: Create a Field object with javax.persistence.Column annotation
+        return null;
+    }
+    
+    private Field getFieldWithPrimaryKeyAnnotation() {
+        // TODO: Create a Field object with PrimaryKey annotation
+        return null;
+    }
+
+    private Field getFieldWithNotNullAnnotation() {
+        // TODO: Create a Field object with NotNull annotation
+        return null;
+    }
+
+    private Class<?> getClass() {
+        // TODO: Create a Class object
+        return null;
+    }
+
+}

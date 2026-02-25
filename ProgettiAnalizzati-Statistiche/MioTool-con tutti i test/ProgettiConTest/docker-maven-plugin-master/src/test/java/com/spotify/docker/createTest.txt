@@ -1,0 +1,139 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class createTest {
+
+    @Test
+    public void testCreate_withValidInput_shouldReturnCompositeImageName() throws MojoExecutionException {
+        // Arrange
+        String imageName = "my-image";
+        List<String> imageTags = new ArrayList<>();
+        imageTags.add("tag1");
+        imageTags.add("tag2");
+
+        // Act
+        CompositeImageName compositeImageName = CompositeImageName.create(imageName, imageTags);
+
+        // Assert
+        assertNotNull(compositeImageName);
+        assertEquals(imageName, compositeImageName.getName());
+        assertEquals(imageTags, compositeImageName.getImageTags());
+    }
+
+    @Test
+    public void testCreate_withImageNameContainsCompositeTag_shouldReturnCompositeImageNameWithTags() throws MojoExecutionException {
+        // Arrange
+        String imageName = "my-image:tag";
+        List<String> imageTags = new ArrayList<>();
+        imageTags.add("tag1");
+
+        // Act
+        CompositeImageName compositeImageName = CompositeImageName.create(imageName, imageTags);
+
+        // Assert
+        assertNotNull(compositeImageName);
+        assertEquals("my-image", compositeImageName.getName());
+        List<String> expectedTags = new ArrayList<>();
+        expectedTags.add("tag");
+        expectedTags.add("tag1");
+        assertEquals(expectedTags, compositeImageName.getImageTags());
+    }
+
+    @Test
+    public void testCreate_withNoImageTags_shouldThrowMojoExecutionException() {
+        // Arrange
+        String imageName = "my-image";
+        List<String> imageTags = null;
+
+        // Act and Assert
+        assertThrows(MojoExecutionException.class, () -> {
+            CompositeImageName.create(imageName, imageTags);
+        });
+    }
+
+    @Test
+    public void testCreate_withEmptyImageName_shouldThrowMojoExecutionException() {
+        // Arrange
+        String imageName = "";
+        List<String> imageTags = new ArrayList<>();
+        imageTags.add("tag1");
+
+        // Act and Assert
+        assertThrows(MojoExecutionException.class, () -> {
+            CompositeImageName.create(imageName, imageTags);
+        });
+    }
+
+    @Test
+    public void testContainsTag_withImageNameContainsCompositeTag_shouldReturnTrue() {
+        // Arrange
+        String imageName = "my-image:tag";
+
+        // Act
+        boolean result = CompositeImageName.containsTag(imageName);
+
+        // Assert
+        assertTrue(result);
+    }
+
+    @Test
+    public void testContainsTag_withImageNameWithoutCompositeTag_shouldReturnFalse() {
+        // Arrange
+        String imageName = "my-image";
+
+        // Act
+        boolean result = CompositeImageName.containsTag(imageName);
+
+        // Assert
+        assertFalse(result);
+    }
+
+    @Test
+    public void testCreate_withImageNameContainsMultipleCompositeTags_shouldReturnCompositeImageNameWithAllTags() throws MojoExecutionException {
+        // Arrange
+        String imageName = "my-image:tag1:tag2";
+        List<String> imageTags = new ArrayList<>();
+        imageTags.add("tag3");
+
+        // Act
+        CompositeImageName compositeImageName = CompositeImageName.create(imageName, imageTags);
+
+        // Assert
+        assertNotNull(compositeImageName);
+        assertEquals("my-image", compositeImageName.getName());
+        List<String> expectedTags = new ArrayList<>();
+        expectedTags.add("tag1");
+        expectedTags.add("tag2");
+        expectedTags.add("tag3");
+        assertEquals(expectedTags, compositeImageName.getImageTags());
+    }
+
+    @Test
+    public void testCreate_withImageNameWithoutTagsAndNullImageTags_shouldThrowMojoExecutionException() {
+        // Arrange
+        String imageName = "my-image";
+        List<String> imageTags = null;
+
+        // Act and Assert
+        assertThrows(MojoExecutionException.class, () -> {
+            CompositeImageName.create(imageName, imageTags);
+        });
+    }
+}

@@ -1,0 +1,28 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.common;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class updateByPrimaryKeySelectiveTest {
+
+    private BaseCRUDMapper baseCRUDMapper;
+
+    @BeforeEach
+    public void setUp() {
+        // Initialize baseCRUDMapper object
+        baseCRUDMapper = new BaseCRUDMapperImpl(); // Replace with actual implementation
+    }
+
+    @Test
+    public void testUpdateByPrimaryKeySelective() {
+        // Prepare test data
+        SaveOrUpdateDataCommand saveOrUpdateDataCommand = new SaveOrUpdateDataCommand(); // Replace with actual test data
+
+        // Call the method under test
+        int result = baseCRUDMapper.updateByPrimaryKeySelective(saveOrUpdateDataCommand);
+
+        // Assert the result
+        assertEquals(expectedResult, result); // Replace expectedResult with the expected result
+    }
+
+}

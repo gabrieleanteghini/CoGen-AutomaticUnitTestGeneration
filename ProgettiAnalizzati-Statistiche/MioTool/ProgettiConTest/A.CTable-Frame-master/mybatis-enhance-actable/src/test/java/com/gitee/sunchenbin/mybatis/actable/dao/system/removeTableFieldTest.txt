@@ -1,0 +1,80 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class removeTableFieldTest {
+    
+    private CreateMysqlTablesMapper mapper;
+    
+    @BeforeEach
+    public void setUp() {
+        mapper = new CreateMysqlTablesMapperImpl();
+    }
+    
+    @Test
+    public void testRemoveTableField() {
+        // Test case 1
+        Map<String, Object> tableMap1 = new HashMap<>();
+        tableMap1.put("field1", "value1");
+        tableMap1.put("field2", "value2");
+        // Call the method
+        mapper.removeTableField(tableMap1);
+        // Assertion
+        // Add your assertions here
+        
+        // Test case 2
+        Map<String, Object> tableMap2 = new HashMap<>();
+        tableMap2.put("field1", "value1");
+        tableMap2.put("field3", "value3");
+        // Call the method
+        mapper.removeTableField(tableMap2);
+        // Assertion
+        // Add your assertions here
+        
+        // Test case 3
+        Map<String, Object> tableMap3 = new HashMap<>();
+        tableMap3.put("field2", "value2");
+        tableMap3.put("field3", "value3");
+        // Call the method
+        mapper.removeTableField(tableMap3);
+        // Assertion
+        // Add your assertions here
+        
+        // Test case 4
+        Map<String, Object> tableMap4 = new HashMap<>();
+        // Call the method
+        mapper.removeTableField(tableMap4);
+        // Assertion
+        // Add your assertions here
+        
+        // Test case 5
+        Map<String, Object> tableMap5 = null;
+        // Call the method
+        mapper.removeTableField(tableMap5);
+        // Assertion
+        // Add your assertions here
+        
+        // Test case 6
+        Map<String, Object> tableMap6 = new HashMap<>();
+        tableMap6.put("field1", "value1");
+        tableMap6.put("field2", null);
+        // Call the method
+        mapper.removeTableField(tableMap6);
+        // Assertion
+        // Add your assertions here
+        
+        // Test case 7
+        Map<String, Object> tableMap7 = new HashMap<>();
+        tableMap7.put("field1", "value1");
+        tableMap7.put("field2", "");
+        // Call the method
+        mapper.removeTableField(tableMap7);
+        // Assertion
+        // Add your assertions here
+    }
+    
+}

@@ -1,0 +1,59 @@
+package com.gitee.sunchenbin.mybatis.actable.command;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+public class getStartTest {
+
+    @Test
+    public void testGetStart() {
+        BaseModel baseModel = new BaseModel();
+        baseModel.setCurrentPage(3);
+        baseModel.setPageSize(10);
+
+        int start = baseModel.getStart();
+
+        assertEquals(20, start);
+    }
+
+    @Test
+    public void testGetStartWithDefaultValues() {
+        BaseModel baseModel = new BaseModel();
+
+        int start = baseModel.getStart();
+
+        assertEquals(0, start);
+    }
+
+    @Test
+    public void testGetStartWithCustomPageSize() {
+        BaseModel baseModel = new BaseModel();
+        baseModel.setPageSize(5);
+
+        int start = baseModel.getStart();
+
+        assertEquals(0, start);
+    }
+
+    @Test
+    public void testGetStartWithCustomCurrentPage() {
+        BaseModel baseModel = new BaseModel();
+        baseModel.setCurrentPage(5);
+
+        int start = baseModel.getStart();
+
+        assertEquals(40, start);
+    }
+
+    @Test
+    public void testGetStartWithCustomPageSizeAndCurrentPage() {
+        BaseModel baseModel = new BaseModel();
+        baseModel.setPageSize(5);
+        baseModel.setCurrentPage(3);
+
+        int start = baseModel.getStart();
+
+        assertEquals(10, start);
+    }
+}

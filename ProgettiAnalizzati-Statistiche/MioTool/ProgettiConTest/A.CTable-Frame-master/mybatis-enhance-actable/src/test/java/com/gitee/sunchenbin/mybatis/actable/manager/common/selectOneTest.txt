@@ -1,0 +1,40 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.common;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+// your code
+
+public class selectOneTest {
+
+    private BaseCRUDManagerImpl baseCRUDManagerImpl;
+
+    @BeforeEach
+    public void setUp() {
+        baseCRUDManagerImpl = new BaseCRUDManagerImpl();
+    }
+
+    @Test
+    public void testSelectOne() {
+        // your code to test selectOne(t) method
+    }
+
+    @Test
+    public void testSelectOne_NullInput() {
+        assertNull(baseCRUDManagerImpl.selectOne(null));
+    }
+
+    @Test
+    public void testSelectOne_ValidInput() {
+        // Create a sample object `t`
+        T t = new T();
+
+        // Invoke selectOne(t) method
+        T result = baseCRUDManagerImpl.selectOne(t);
+
+        // Assert the returned result is not null
+        assertNotNull(result);
+
+        // Assert that the returned result matches the input `t`
+        assertEquals(t, result);
+    }
+}

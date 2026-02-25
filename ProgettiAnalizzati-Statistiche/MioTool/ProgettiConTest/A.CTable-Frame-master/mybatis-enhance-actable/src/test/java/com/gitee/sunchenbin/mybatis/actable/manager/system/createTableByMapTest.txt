@@ -1,0 +1,66 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class createTableByMapTest {
+
+    private SysMysqlCreateTableManagerImpl manager;
+
+    @BeforeEach
+    public void setUp() {
+        manager = new SysMysqlCreateTableManagerImpl();
+    }
+
+    @Test
+    public void testCreateTableByMap_WithEmptyMap() {
+        Map<String, TableConfig> newTableMap = new HashMap<>();
+        manager.createTableByMap(newTableMap);
+
+        // Add your assertions
+    }
+
+    @Test
+    public void testCreateTableByMap_WithNonEmptyMap() {
+        Map<String, TableConfig> newTableMap = new HashMap<>();
+        newTableMap.put("table1", new TableConfig());
+        newTableMap.put("table2", new TableConfig());
+        manager.createTableByMap(newTableMap);
+
+        // Add your assertions
+    }
+
+    @Test
+    public void testCreateTableByMap_WithNullMap() {
+        // Create table with null map
+        manager.createTableByMap(null);
+
+        // Add your assertions
+    }
+
+    @Test
+    public void testCreateTableByMap_WithSingleTableInMap() {
+        // Create table with a single table in the map
+        Map<String, TableConfig> newTableMap = new HashMap<>();
+        newTableMap.put("table1", new TableConfig());
+        manager.createTableByMap(newTableMap);
+
+        // Add your assertions
+    }
+
+    @Test
+    public void testCreateTableByMap_WithMultipleTablesInMap() {
+        // Create table with multiple tables in the map
+        Map<String, TableConfig> newTableMap = new HashMap<>();
+        newTableMap.put("table1", new TableConfig());
+        newTableMap.put("table2", new TableConfig());
+        newTableMap.put("table3", new TableConfig());
+        manager.createTableByMap(newTableMap);
+
+        // Add your assertions
+    }
+
+}

@@ -1,0 +1,78 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+import java.util.HashMap;
+import java.util.Map;
+
+public class dropFieldsKeyByMapTest {
+
+    private SysMysqlCreateTableManagerImpl manager;
+
+    @BeforeEach
+    void setUp() {
+        manager = new SysMysqlCreateTableManagerImpl();
+    }
+
+    @Test
+    void testDropFieldsKeyByMapWithEmptyMap() {
+        assertDoesNotThrow(() -> {
+            manager.dropFieldsKeyByMap(new HashMap<>());
+        });
+    }
+
+    @Test
+    void testDropFieldsKeyByMapWithSingleEntry() {
+        Map<String, TableConfig> dropKeyTableMap = new HashMap<>();
+        TableConfig tableConfig = new TableConfig();
+        CreateTableParam createTableParam = new CreateTableParam();
+        createTableParam.setFieldName("field1");
+        tableConfig.add(createTableParam);
+        dropKeyTableMap.put("table1", tableConfig);
+
+        assertDoesNotThrow(() -> {
+            manager.dropFieldsKeyByMap(dropKeyTableMap);
+        });
+    }
+
+    @Test
+    void testDropFieldsKeyByMapWithMultipleEntries() {
+        Map<String, TableConfig> dropKeyTableMap = new HashMap<>();
+        TableConfig tableConfig1 = new TableConfig();
+        CreateTableParam createTableParam1 = new CreateTableParam();
+        createTableParam1.setFieldName("field1");
+        tableConfig1.add(createTableParam1);
+        dropKeyTableMap.put("table1", tableConfig1);
+
+        TableConfig tableConfig2 = new TableConfig();
+        CreateTableParam createTableParam2 = new CreateTableParam();
+        createTableParam2.setFieldName("field2");
+        tableConfig2.add(createTableParam2);
+        dropKeyTableMap.put("table2", tableConfig2);
+        
+        assertDoesNotThrow(() -> {
+            manager.dropFieldsKeyByMap(dropKeyTableMap);
+        });
+    }
+
+    @Test
+    void testDropFieldsKeyByMapWithEmptyTableConfig() {
+        Map<String, TableConfig> dropKeyTableMap = new HashMap<>();
+        TableConfig tableConfig = new TableConfig();
+        dropKeyTableMap.put("table1", tableConfig);
+
+        assertDoesNotThrow(() -> {
+            manager.dropFieldsKeyByMap(dropKeyTableMap);
+        });
+    }
+
+    @Test
+    void testDropFieldsKeyByMapWithNullTableConfig() {
+        Map<String, TableConfig> dropKeyTableMap = new HashMap<>();
+        dropKeyTableMap.put("table1", null);
+
+        assertDoesNotThrow(() -> {
+            manager.dropFieldsKeyByMap(dropKeyTableMap);
+        });
+    }
+}

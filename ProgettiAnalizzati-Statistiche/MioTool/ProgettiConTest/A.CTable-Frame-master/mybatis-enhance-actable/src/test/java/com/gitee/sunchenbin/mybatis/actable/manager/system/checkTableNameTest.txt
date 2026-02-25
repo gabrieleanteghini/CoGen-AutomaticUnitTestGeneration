@@ -1,0 +1,66 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+import java.util.List;
+import java.util.ArrayList;
+
+public class checkTableNameTest {
+
+    @Test
+    void testCheckTableNameDuplicate() {
+        SysMysqlCreateTableManagerImpl manager = new SysMysqlCreateTableManagerImpl();
+        List<String> tableNames = new ArrayList<>();
+        Class<?> clas = getClass();
+
+        assertThrows(RuntimeException.class, () -> {
+            manager.checkTableName(tableNames, clas);
+            manager.checkTableName(tableNames, clas);
+        });
+    }
+
+    @Test
+    void testCheckTableNameNoDuplicate() {
+        SysMysqlCreateTableManagerImpl manager = new SysMysqlCreateTableManagerImpl();
+        List<String> tableNames = new ArrayList<>();
+        Class<?> clas = getClass();
+
+        assertDoesNotThrow(() -> {
+            manager.checkTableName(tableNames, clas);
+            manager.checkTableName(tableNames, getClass());
+        });
+    }
+
+    @Test
+    void testCheckTableNameEmptyList() {
+        SysMysqlCreateTableManagerImpl manager = new SysMysqlCreateTableManagerImpl();
+        List<String> tableNames = new ArrayList<>();
+
+        assertDoesNotThrow(() -> {
+            manager.checkTableName(tableNames, getClass());
+        });
+    }
+
+    @Test
+    void testCheckTableNameNoDuplicateWithDifferentClass() {
+        SysMysqlCreateTableManagerImpl manager = new SysMysqlCreateTableManagerImpl();
+        List<String> tableNames = new ArrayList<>();
+
+        assertDoesNotThrow(() -> {
+            manager.checkTableName(tableNames, getClass());
+            manager.checkTableName(tableNames, ArrayList.class);
+        });
+    }
+
+    @Test
+    void testCheckTableNameWithDuplicateEntry() {
+        SysMysqlCreateTableManagerImpl manager = new SysMysqlCreateTableManagerImpl();
+        List<String> tableNames = new ArrayList<>();
+        tableNames.add("tableName1");
+        Class<?> clas = getClass();
+
+        assertThrows(RuntimeException.class, () -> {
+            manager.checkTableName(tableNames, clas);
+        });
+    }
+}

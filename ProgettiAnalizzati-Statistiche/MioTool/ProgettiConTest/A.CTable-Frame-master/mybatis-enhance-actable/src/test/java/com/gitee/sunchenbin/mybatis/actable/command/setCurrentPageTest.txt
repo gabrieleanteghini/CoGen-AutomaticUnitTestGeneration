@@ -1,0 +1,57 @@
+package com.gitee.sunchenbin.mybatis.actable.command;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+public class setCurrentPageTest {
+
+    @Test
+    public void testSetCurrentPage() {
+        // Test case 1: currentPage is set to 5
+        BaseModel model = new BaseModel();
+        model.setPageSize(10);
+        model.setCurrentPage(5);
+        assertEquals(5, model.getCurrentPage());
+        assertEquals(40, model.getStart());
+
+        // Test case 2: currentPage is set to 1
+        model.setCurrentPage(1);
+        assertEquals(1, model.getCurrentPage());
+        assertEquals(0, model.getStart());
+
+        // Test case 3: currentPage is set to 0
+        model.setCurrentPage(0);
+        assertEquals(0, model.getCurrentPage());
+        assertEquals(-10, model.getStart());
+
+        // Test case 4: currentPage is set to -5
+        model.setCurrentPage(-5);
+        assertEquals(-5, model.getCurrentPage());
+        assertEquals(-60, model.getStart());
+
+        // Test case 5: currentPage is set to 3 with negative pageSize
+        model.setPageSize(-5);
+        model.setCurrentPage(3);
+        assertEquals(3, model.getCurrentPage());
+        assertEquals(-10, model.getStart());
+
+        // Test case 6: currentPage is set to 2 with null pageSize
+        model.setPageSize(null);
+        model.setCurrentPage(2);
+        assertEquals(2, model.getCurrentPage());
+        assertEquals(0, model.getStart());
+
+        // Test case 7: currentPage is set to null
+        model.setPageSize(5);
+        model.setCurrentPage(null);
+        assertEquals(1, model.getCurrentPage());
+        assertEquals(0, model.getStart());
+
+        // Test case 8: currentPage is set to 2 with zero pageSize
+        model.setPageSize(0);
+        model.setCurrentPage(2);
+        assertEquals(2, model.getCurrentPage());
+        assertEquals(0, model.getStart());
+    }
+}

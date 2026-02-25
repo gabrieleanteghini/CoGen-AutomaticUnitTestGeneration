@@ -1,0 +1,60 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class addFieldsByMapTest {
+
+    private SysMysqlCreateTableManagerImpl manager;
+
+    @BeforeEach
+    public void setUp() {
+        manager = new SysMysqlCreateTableManagerImpl();
+    }
+
+    @Test
+    public void testAddFieldsByMap() {
+        Map<String, TableConfig> addTableMap = new HashMap<>();
+        // initialize addTableMap with test data
+        
+        assertDoesNotThrow(() -> manager.addFieldsByMap(addTableMap));
+        // add your assertions here
+    }
+    
+    @Test
+    public void testAddFieldsByMap_EmptyMap() {
+        Map<String, TableConfig> addTableMap = new HashMap<>();
+        
+        assertDoesNotThrow(() -> manager.addFieldsByMap(addTableMap));
+        // Add your assertions here
+    }
+    
+    @Test
+    public void testAddFieldsByMap_SingleEntry() {
+        Map<String, TableConfig> addTableMap = new HashMap<>();
+        TableConfig tableConfig = new TableConfig();
+        tableConfig.getList().add(new CreateTableParam("fieldName1"));
+        tableConfig.getList().add(new CreateTableParam("fieldName2"));
+        addTableMap.put("tableName1", tableConfig);
+        
+        assertDoesNotThrow(() -> manager.addFieldsByMap(addTableMap));
+        // Add your assertions here
+    }
+    
+    @Test
+    public void testAddFieldsByMap_MultipleEntries() {
+        Map<String, TableConfig> addTableMap = new HashMap<>();
+        TableConfig tableConfig1 = new TableConfig();
+        tableConfig1.getList().add(new CreateTableParam("fieldName1"));
+        tableConfig1.getList().add(new CreateTableParam("fieldName2"));
+        addTableMap.put("tableName1", tableConfig1);
+        
+        TableConfig tableConfig2 = new TableConfig();
+        tableConfig2.getList().add(new CreateTableParam("fieldName3"));
+        tableConfig2.getList().add(new CreateTableParam("fieldName4"));
+        addTableMap.put("tableName2", tableConfig2);
+        
+        assertDoesNotThrow(() -> manager.addFieldsByMap(addTableMap));
+        // Add your assertions here
+    }
+}

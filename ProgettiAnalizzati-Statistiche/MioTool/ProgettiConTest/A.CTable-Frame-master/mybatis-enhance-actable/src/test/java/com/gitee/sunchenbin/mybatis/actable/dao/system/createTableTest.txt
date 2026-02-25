@@ -1,0 +1,34 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class createTableTest {
+
+    private CreateMysqlTablesMapper createMysqlTablesMapper;
+
+    @BeforeEach
+    public void setUp() {
+        // Initialize the createMysqlTablesMapper object
+        createMysqlTablesMapper = new CreateMysqlTablesMapperImpl();
+    }
+
+    @Test
+    public void testCreateTable() {
+        // Create a sample tableMap
+        Map<String, TableConfig> tableMap = new HashMap<>();
+        tableMap.put("tableName", new TableConfig());
+
+        // Call the createTable method
+        createMysqlTablesMapper.createTable(tableMap);
+
+        // Add your verification/assertion code here
+        // ...
+    }
+
+    // Generate tests for other methods
+
+}

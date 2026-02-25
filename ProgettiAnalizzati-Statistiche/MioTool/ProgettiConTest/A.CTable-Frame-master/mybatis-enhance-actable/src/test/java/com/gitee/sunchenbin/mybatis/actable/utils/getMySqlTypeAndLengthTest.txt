@@ -1,0 +1,89 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class getMySqlTypeAndLengthTest {
+    @Test
+    void testGetMySqlTypeAndLength_withColumnAnnotation() {
+        Field field = getField();
+        Class<?> clasz = getClass();
+        MySqlTypeAndLength result = ColumnUtils.getMySqlTypeAndLength(field, clasz);
+        assertNotNull(result);
+        // Add more assertions as needed
+    }
+    
+    @Test
+    void testGetMySqlTypeAndLength_withTypeAnnotation() {
+        Field field = getField();
+        Class<?> clasz = getClass();
+        MySqlTypeAndLength result = ColumnUtils.getMySqlTypeAndLength(field, clasz);
+        assertNotNull(result);
+        // Add more assertions as needed
+    }
+    
+    @Test
+    void testGetMySqlTypeAndLength_withTypeAndColumnCommonAnnotation() {
+        Field field = getField();
+        Class<?> clasz = getClass();
+        MySqlTypeAndLength result = ColumnUtils.getMySqlTypeAndLength(field, clasz);
+        assertNotNull(result);
+        // Add more assertions as needed
+    }
+    
+    @Test
+    void testGetMySqlTypeAndLength_withGenericType() {
+        Field field = getField();
+        Class<?> clasz = getClass();
+        MySqlTypeAndLength result = ColumnUtils.getMySqlTypeAndLength(field, clasz);
+        assertNotNull(result);
+        // Add more assertions as needed
+    }
+    
+    @Test
+    void testGetMySqlTypeAndLength_withoutAnnotation() {
+        Field field = getFieldWithoutAnnotation();
+        Class<?> clasz = getClass();
+        MySqlTypeAndLength result = ColumnUtils.getMySqlTypeAndLength(field, clasz);
+        assertNotNull(result);
+        // Add more assertions as needed
+    }
+
+    @Test
+    void testGetMySqlTypeAndLength_withNullColumnAndTypeAnnotation() {
+        Field field = getFieldWithNullColumnAndTypeAnnotation();
+        Class<?> clasz = getClass();
+        MySqlTypeAndLength result = ColumnUtils.getMySqlTypeAndLength(field, clasz);
+        assertNotNull(result);
+        // Add more assertions as needed
+    }
+
+    @Test
+    void testGetMySqlTypeAndLength_withDefaultType() {
+        Field field = getFieldWithDefaultType();
+        Class<?> clasz = getClass();
+        MySqlTypeAndLength result = ColumnUtils.getMySqlTypeAndLength(field, clasz);
+        assertNotNull(result);
+        // Add more assertions as needed
+    }
+
+    private Field getField() {
+        // Implement the logic to create and return a Field object
+    }
+
+    private Field getFieldWithoutAnnotation() {
+        // Implement the logic to create and return a Field object without any annotation
+    }
+
+    private Field getFieldWithNullColumnAndTypeAnnotation() {
+        // Implement the logic to create and return a Field object with null Column and Type annotations
+    }
+
+    private Field getFieldWithDefaultType() {
+        // Implement the logic to create and return a Field object with default type annotation
+    }
+
+    private Class<?> getClass() {
+        // Implement the logic to create and return a Class object
+    }
+}

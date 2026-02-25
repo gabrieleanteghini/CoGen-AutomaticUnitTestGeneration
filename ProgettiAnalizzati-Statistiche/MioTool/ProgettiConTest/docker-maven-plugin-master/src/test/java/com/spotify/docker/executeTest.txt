@@ -1,0 +1,97 @@
+package com.spotify.docker;
+
+import com.spotify.docker.client.DockerClient;
+import com.spotify.docker.client.exceptions.DockerException;
+
+import java.util.List;
+import org.apache.maven.plugin.MojoExecutionException;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
+
+import java.io.IOException;
+
+import static com.spotify.docker.Utils.pushImage;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import static org.mockito.Mockito.*;
+
+public class executeTest {
+
+    private PushMojo pushMojo;
+    private DockerClient dockerClient;
+
+    @Before
+    public void setUp() {
+        pushMojo = new PushMojo();
+        dockerClient = mock(DockerClient.class);
+    }
+
+    @Test
+    public void execute_shouldPushDockerImage() throws Exception {
+        // Arrange
+        pushMojo.setImageName("my-image");
+        pushMojo.setImageTags(List.of("tag1", "tag2"));
+
+        // Act
+        assertDoesNotThrow(() -> pushMojo.execute(dockerClient));
+
+        // Assert
+        // Add your assertions here based on the behavior or outcome of the `execute` method
+    }
+
+    @Test
+    public void execute_shouldHandleExceptions() throws Exception {
+        // Arrange
+        pushMojo.setImageName("my-image");
+        pushMojo.setImageTags(List.of("tag1", "tag2"));
+
+        // Act
+        assertThrows(DockerException.class, () -> pushMojo.execute(dockerClient));
+
+        // Assert
+        // Add your assertions here based on the expected exception
+    }
+    
+    @Test
+    public void execute_shouldPushDockerImageWithRetryPushCountZero() throws Exception {
+        // Arrange
+        pushMojo.setImageName("my-image");
+        pushMojo.setImageTags(List.of("tag1", "tag2"));
+        pushMojo.setRetryPushCount(0);
+
+        // Act
+        assertDoesNotThrow(() -> pushMojo.execute(dockerClient));
+        
+        // Assert
+        // Add your assertions here based on the behavior or outcome of the `execute` method
+    }
+
+    @Test
+    public void execute_shouldPushDockerImageWithRetryPushTimeoutZero() throws Exception {
+        // Arrange
+        pushMojo.setImageName("my-image");
+        pushMojo.setImageTags(List.of("tag1", "tag2"));
+        pushMojo.setRetryPushTimeout(0);
+
+        // Act
+        assertDoesNotThrow(() -> pushMojo.execute(dockerClient));
+        
+        // Assert
+        // Add your assertions here based on the behavior or outcome of the `execute` method
+    }
+
+    // Add more tests as needed for different scenarios and edge cases
+
+}

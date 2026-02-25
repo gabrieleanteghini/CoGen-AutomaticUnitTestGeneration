@@ -1,0 +1,74 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class authSupplierTest {
+
+    @Test
+    public void testAuthSupplier() {
+        YourClass yourClass = new YourClass();
+
+        try {
+            RegistryAuthSupplier result = yourClass.authSupplier();
+
+            assertNotNull(result);
+        } catch (Exception e) {
+            fail("Exception thrown: " + e.getMessage());
+        }
+    }
+    
+    @Test
+    public void testAuthSupplierWithConfigFileRegistryAuthSupplier() throws MojoExecutionException {
+        YourClass yourClass = new YourClass();
+
+        RegistryAuthSupplier result = yourClass.authSupplier();
+
+        assertNotNull(result);
+        assertTrue(result instanceof ConfigFileRegistryAuthSupplier);
+    }
+
+    @Test
+    public void testAuthSupplierWithGoogleContainerRegistryAuthSupplier() throws MojoExecutionException {
+        YourClass yourClass = new YourClass();
+
+        RegistryAuthSupplier result = yourClass.authSupplier();
+
+        assertNotNull(result);
+        assertTrue(result instanceof GoogleContainerRegistryAuthSupplier);
+    }
+
+    @Test
+    public void testAuthSupplierWithFixedRegistryAuthSupplier() throws MojoExecutionException {
+        YourClass yourClass = new YourClass();
+
+        RegistryAuthSupplier result = yourClass.authSupplier();
+
+        assertNotNull(result);
+        assertTrue(result instanceof FixedRegistryAuthSupplier);
+    }
+
+    @Test
+    public void testAuthSupplierWithNoSupplierFound() throws MojoExecutionException {
+        YourClass yourClass = new YourClass();
+
+        try {
+            RegistryAuthSupplier result = yourClass.authSupplier();
+            fail("Expected MojoExecutionException to be thrown");
+        } catch (MojoExecutionException e) {
+            assertEquals("No authentication supplier found", e.getMessage());
+        }
+    }
+}

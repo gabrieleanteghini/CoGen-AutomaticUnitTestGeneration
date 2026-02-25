@@ -1,0 +1,55 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class isSimpleTest {
+
+    @Test
+    public void testIsSimpleTrue() {
+        boolean actual = ColumnUtils.isSimple(String.class);
+        assertTrue(actual);
+    }
+    
+    @Test
+    public void testIsSimpleFalse() {
+        boolean actual = ColumnUtils.isSimple(Integer.class);
+        assertFalse(actual);
+    }
+    
+    @Test
+    public void testIsSimpleNull() {
+        boolean actual = ColumnUtils.isSimple(null);
+        assertFalse(actual);
+    }
+
+    @Test
+    public void testIsSimpleTrueWithTableAnnotation() {
+        @Table(isSimple = true)
+public class isSimpleTest {
+
+        boolean actual = ColumnUtils.isSimple(TestClass.class);
+        assertTrue(actual);
+    }
+
+    @Test
+    public void testIsSimpleFalseWithTableAnnotation() {
+        @Table(isSimple = false)
+public class isSimpleTest {
+
+        boolean actual = ColumnUtils.isSimple(TestClass.class);
+        assertFalse(actual);
+    }
+
+    @Test
+    public void testIsSimpleFalseWithStringArray() {
+        boolean actual = ColumnUtils.isSimple(String[].class);
+        assertFalse(actual);
+    }
+
+    @Test
+    public void testIsSimpleFalseWithIntegerArray() {
+        boolean actual = ColumnUtils.isSimple(Integer[].class);
+        assertFalse(actual);
+    }   
+}

@@ -1,0 +1,37 @@
+package com.gitee.sunchenbin.mybatis.actable.annotation.impl;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class isNativeDefValueTest {
+    
+    private ColumnImpl columnImpl;
+    
+    @BeforeEach
+    void setUp() {
+        columnImpl = new ColumnImpl();
+    }
+    
+    @Test
+    void testIsNativeDefValue() {
+        boolean result = columnImpl.isNativeDefValue();
+        assertFalse(result);
+    }
+    
+    // additional tests for isNativeDefValue()
+    @Test
+    void testIsNativeDefValueWithNativeValueFalse() {
+        boolean result = columnImpl.isNativeDefValue();
+        assertFalse(result);
+    }
+    
+    @Test
+    void testIsNativeDefValueWithNativeValueTrue() {
+        assertTrue(columnImpl.isNativeDefValue());
+    }
+    
+    @Test
+    void testIsNativeDefValueWithDefaultValue() {
+        assertTrue(columnImpl.isNativeDefValue());
+    }
+}

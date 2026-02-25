@@ -1,0 +1,71 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+public class getDestinationTest {
+
+    private BuildMojo buildMojo;
+
+    @Before
+    public void setUp() {
+        buildMojo = new BuildMojo();
+    }
+
+    @Test
+    public void testGetDestination() {
+        String destination = buildMojo.getDestination();
+        assertNotNull(destination);
+        // Add more assertions based on your requirements
+    }
+
+    @Test
+    public void testGetDestinationWithCustomBuildDirectory() {
+        String customBuildDirectory = "/custom/build/directory";
+        buildMojo.setBuildDirectory(customBuildDirectory);
+        String destination = buildMojo.getDestination();
+        assertEquals(Paths.get(customBuildDirectory, "docker").toString(), destination);
+    }
+
+    @Test
+    public void testGetDestinationWithNullBuildDirectory() {
+        buildMojo.setBuildDirectory(null);
+        assertThrows(NullPointerException.class, () -> {
+            buildMojo.getDestination();
+        });
+    }
+
+    // Add more test scenarios here as needed
+
+    @Test
+    public void testGetDestinationWithCustomBuildDirectory() {
+        String customBuildDirectory = "/custom/build/directory";
+        buildMojo.setBuildDirectory(customBuildDirectory);
+        String destination = buildMojo.getDestination();
+        assertEquals(Paths.get(customBuildDirectory, "docker").toString(), destination);
+    }
+
+    @Test
+    public void testGetDestinationWithNullBuildDirectory() {
+        buildMojo.setBuildDirectory(null);
+        assertThrows(NullPointerException.class, () -> {
+            buildMojo.getDestination();
+        });
+    }
+
+    // Add more test scenarios here as needed
+}

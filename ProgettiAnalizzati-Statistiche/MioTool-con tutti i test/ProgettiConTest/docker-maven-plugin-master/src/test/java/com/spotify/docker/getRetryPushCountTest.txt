@@ -1,0 +1,72 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class getRetryPushCountTest {
+
+    @Test
+    public void testGetRetryPushCount() {
+        // Arrange
+        YourClassName instance = new YourClassName();
+        
+        // Act
+        int result = instance.getRetryPushCount();
+        
+        // Assert
+        assertEquals(0, result);
+    }
+
+    @Test
+    public void testDefaultRetryPushCount() {
+        // Arrange
+        YourClassName instance = new YourClassName();
+
+        // Act
+        int result = instance.getRetryPushCount();
+
+        // Assert
+        assertEquals(0, result);
+    }
+
+    @Test
+    public void testSetRetryPushCount() {
+        // Arrange
+        YourClassName instance = new YourClassName();
+        int newCount = 5;
+
+        // Act
+        instance.setRetryPushCount(newCount);
+        int result = instance.getRetryPushCount();
+
+        // Assert
+        assertEquals(newCount, result);
+    }
+
+    @Test
+    public void testNegativeRetryPushCount() {
+        // Arrange
+        YourClassName instance = new YourClassName();
+        int negativeCount = -1;
+
+        // Act
+        instance.setRetryPushCount(negativeCount);
+        int result = instance.getRetryPushCount();
+
+        // Assert
+        assertEquals(negativeCount, result);
+    }
+
+}

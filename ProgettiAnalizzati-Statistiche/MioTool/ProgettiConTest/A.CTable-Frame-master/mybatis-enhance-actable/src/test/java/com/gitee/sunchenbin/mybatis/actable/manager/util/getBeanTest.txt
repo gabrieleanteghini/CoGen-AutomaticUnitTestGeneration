@@ -1,0 +1,38 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.util;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.BeansException;
+
+public class getBeanTest {
+
+@Test
+public void testGetBean() {
+    ConfigurationUtil configurationUtil1 = new ConfigurationUtil();
+    assertThrows(BeansException.class, () -> configurationUtil1.getBean("name"));
+
+    ConfigurationUtil configurationUtil2 = new ConfigurationUtil();
+    configurationUtil2.setApplicationContext(new ApplicationContext());
+    assertNotNull(configurationUtil2.getBean("name"));
+
+    ConfigurationUtil configurationUtil3 = new ConfigurationUtil();
+    configurationUtil3.setApplicationContext(new ApplicationContext() {
+        @Override
+        public Object getBean(String name) {
+            return null;
+        }
+    });
+    assertNull(configurationUtil3.getBean("name"));
+
+    ConfigurationUtil configurationUtil4 = new ConfigurationUtil();
+    configurationUtil4.setApplicationContext(new ApplicationContext() {
+        @Override
+        public Object getBean(String name) {
+            return new Object();
+        }
+    });
+    assertNotNull(configurationUtil4.getBean("name"));
+}
+}

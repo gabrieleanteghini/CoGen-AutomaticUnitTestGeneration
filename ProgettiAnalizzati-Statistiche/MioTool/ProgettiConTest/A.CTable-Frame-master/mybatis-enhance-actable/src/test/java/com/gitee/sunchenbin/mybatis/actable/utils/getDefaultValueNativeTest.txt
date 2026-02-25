@@ -1,0 +1,115 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class getDefaultValueNativeTest {
+
+    @Test
+    public void testGetDefaultValueNative_whenIsNativeDefValueNotNull_thenReturnValue() {
+        Field field = ...; // create a Field object with isNativeDefValue annotation
+        
+        boolean result = ColumnUtils.getDefaultValueNative(field, Object.class);
+        
+        assertTrue(result);
+    }
+    
+    @Test
+    public void testGetDefaultValueNative_whenNativeDefValueIsNull_thenReturnDefault() {
+        Field field = ...; // create a Field object without isNativeDefValue annotation
+        
+        boolean result = ColumnUtils.getDefaultValueNative(field, Object.class);
+        
+        assertFalse(result);
+    }
+    
+    @Test
+    public void testGetDefaultValueNative_whenFieldTypeIsString_thenReturnDefault() {
+        Field field = ...; // create a Field object with field.getGenericType() equals "class java.lang.String"
+        
+        boolean result = ColumnUtils.getDefaultValueNative(field, Object.class);
+        
+        assertFalse(result);
+    }
+    
+    @Test
+    public void testGetDefaultValueNative_whenFieldTypeIsChar_thenReturnDefault() {
+        Field field = ...; // create a Field object with field.getGenericType() equals "char"
+        
+        boolean result = ColumnUtils.getDefaultValueNative(field, Object.class);
+        
+        assertFalse(result);
+    }
+    
+    @Test
+    public void testGetDefaultValueNative_whenFieldTypeIsBooleanClass_thenReturnDefault() {
+        Field field = ...; // create a Field object with field.getGenericType() equals "class java.lang.Boolean"
+        
+        boolean result = ColumnUtils.getDefaultValueNative(field, Object.class);
+        
+        assertFalse(result);
+    }
+    
+    @Test
+    public void testGetDefaultValueNative_whenFieldTypeIsBooleanPrimitive_thenReturnDefault() {
+        Field field = ...; // create a Field object with field.getGenericType() equals "boolean"
+        
+        boolean result = ColumnUtils.getDefaultValueNative(field, Object.class);
+        
+        assertFalse(result);
+    }
+
+    @Test
+    public void testGetDefaultValueNative_whenFieldTypeIsInteger_thenReturnDefault() {
+        Field field = ...; // create a Field object with field.getGenericType() equals "class java.lang.Integer"
+        
+        boolean result = ColumnUtils.getDefaultValueNative(field, Object.class);
+        
+        assertFalse(result);
+    }
+    
+    @Test
+    public void testGetDefaultValueNative_whenFieldTypeIsDouble_thenReturnDefault() {
+        Field field = ...; // create a Field object with field.getGenericType() equals "class java.lang.Double"
+        
+        boolean result = ColumnUtils.getDefaultValueNative(field, Object.class);
+        
+        assertFalse(result);
+    }
+    
+    @Test
+    public void testGetDefaultValueNative_whenFieldTypeIsFloat_thenReturnDefault() {
+        Field field = ...; // create a Field object with field.getGenericType() equals "class java.lang.Float"
+        
+        boolean result = ColumnUtils.getDefaultValueNative(field, Object.class);
+        
+        assertFalse(result);
+    }
+    
+    @Test
+    public void testGetDefaultValueNative_whenFieldTypeIsShort_thenReturnDefault() {
+        Field field = ...; // create a Field object with field.getGenericType() equals "class java.lang.Short"
+        
+        boolean result = ColumnUtils.getDefaultValueNative(field, Object.class);
+        
+        assertFalse(result);
+    }
+    
+    @Test
+    public void testGetDefaultValueNative_whenFieldTypeIsLong_thenReturnDefault() {
+        Field field = ...; // create a Field object with field.getGenericType() equals "class java.lang.Long"
+        
+        boolean result = ColumnUtils.getDefaultValueNative(field, Object.class);
+        
+        assertFalse(result);
+    }
+    
+    @Test
+    public void testGetDefaultValueNative_whenFieldTypeIsByte_thenReturnDefault() {
+        Field field = ...; // create a Field object with field.getGenericType() equals "class java.lang.Byte"
+        
+        boolean result = ColumnUtils.getDefaultValueNative(field, Object.class);
+        
+        assertFalse(result);
+    }
+}

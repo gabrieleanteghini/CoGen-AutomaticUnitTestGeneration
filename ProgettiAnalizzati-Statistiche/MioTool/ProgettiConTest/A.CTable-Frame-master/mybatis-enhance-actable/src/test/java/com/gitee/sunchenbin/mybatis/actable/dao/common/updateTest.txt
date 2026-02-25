@@ -1,0 +1,25 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.common;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class updateTest {
+
+    @Test
+    public void testUpdate() {
+        // Create an instance of SaveOrUpdateDataCommand
+        SaveOrUpdateDataCommand command = new SaveOrUpdateDataCommand();
+        
+        // Call the update method
+        baseMysqlCRUDMapper.update(command);
+        
+        // Assert any relevant conditions or expectations
+        // For example:
+        // assertEquals(expectedValue, actualValue);
+        // assertTrue(condition);
+        // assertFalse(condition);
+        // assertNotNull(object);
+        // assertNull(object);
+    }
+
+}

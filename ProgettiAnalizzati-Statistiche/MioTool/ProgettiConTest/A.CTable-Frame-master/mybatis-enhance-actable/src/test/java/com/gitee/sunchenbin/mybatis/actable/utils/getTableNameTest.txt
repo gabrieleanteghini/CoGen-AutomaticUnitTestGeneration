@@ -1,0 +1,147 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class getTableNameTest {
+
+    @Test
+    public void testGetTableName_withTableAnnotation() {
+        // Test case 1: Table annotation with name
+        Class<?> clasz1 = SampleClass1.class;
+        String expected1 = "table_name1";
+        String actual1 = ColumnUtils.getTableName(clasz1);
+        assertEquals(expected1, actual1);
+
+        // Test case 2: Table annotation with value
+        Class<?> clasz2 = SampleClass2.class;
+        String expected2 = "table_name2";
+        String actual2 = ColumnUtils.getTableName(clasz2);
+        assertEquals(expected2, actual2);
+
+        // Test case 3: javax.persistence.Table annotation with name
+        Class<?> clasz3 = SampleClass3.class;
+        String expected3 = "table_name3";
+        String actual3 = ColumnUtils.getTableName(clasz3);
+        assertEquals(expected3, actual3);
+
+        // Test case 4: TableName annotation with value
+        Class<?> clasz4 = SampleClass4.class;
+        String expected4 = "table_name4";
+        String actual4 = ColumnUtils.getTableName(clasz4);
+        assertEquals(expected4, actual4);
+    }
+
+    @Test
+    public void testGetTableName_withoutTableAnnotation() {
+        Class<?> clasz = SampleClass5.class;
+        String expected = null;
+        String actual = ColumnUtils.getTableName(clasz);
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testGetTableName_withEmptyTableName() {
+        Class<?> clasz = SampleClass6.class;
+        String expected = "sample_class6";
+        String actual = ColumnUtils.getTableName(clasz);
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testGetTableName_withEnableTimeSuffix() {
+        Class<?> clasz = SampleClass7.class;
+        String expected = "table_name7_20211231";
+        String actual = ColumnUtils.getTableName(clasz);
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testGetTableName_withNullClass() {
+        Class<?> clasz = null;
+        String expected = null;
+        String actual = ColumnUtils.getTableName(clasz);
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testGetTableName_withNoAnnotations() {
+        Class<?> clasz = SampleClass8.class;
+        String expected = null;
+        String actual = ColumnUtils.getTableName(clasz);
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testGetTableName_withDifferentAnnotationOrder() {
+        Class<?> clasz = SampleClass9.class;
+        String expected = "table_name9";
+        String actual = ColumnUtils.getTableName(clasz);
+        assertEquals(expected, actual);
+    }
+}
+
+// Sample classes for testing
+@Table(name = "table_name1")
+public class getTableNameTest {
+
+@Table(value = "table_name2")
+public class getTableNameTest {
+
+@javax.persistence.Table(name = "table_name3")
+public class getTableNameTest {
+
+@TableName(value = "table_name4")
+public class getTableNameTest {
+
+public class getTableNameTest {
+
+@Table(value = "")
+public class getTableNameTest {
+
+@Table(value = "table_name7")
+@EnableTimeSuffix(value = true, pattern = "yyyyMMdd")
+public class getTableNameTest {
+
+public class getTableNameTest {
+
+@Table(value = "table_name9")
+@TableName(value = "table_name9")
+public class getTableNameTest {
+
+// Original code
+public class getTableNameTest {
+    public static String getTableName(Class<?> clasz){
+        Table tableName = clasz.getAnnotation(Table.class);
+        javax.persistence.Table tableNameCommon = clasz.getAnnotation(javax.persistence.Table.class);
+        TableName tableNamePlus = clasz.getAnnotation(TableName.class);
+        EnableTimeSuffix enableTimeSuffix = clasz.getAnnotation(EnableTimeSuffix.class);
+
+        if (!hasTableAnnotation(clasz)){
+            return null;
+        }
+
+        String finalTableName = "";
+        if (tableName != null && !StringUtils.isEmpty(tableName.name())) {
+            finalTableName = tableName.name();
+        }
+        if (tableName != null && !StringUtils.isEmpty(tableName.value())) {
+            finalTableName = tableName.value();
+        }
+        if (tableNameCommon != null && !StringUtils.isEmpty(tableNameCommon.name())) {
+            finalTableName = tableNameCommon.name();
+        }
+        if (tableNamePlus != null && !StringUtils.isEmpty(tableNamePlus.value())) {
+            finalTableName = tableNamePlus.value();
+        }
+        if (StringUtils.isEmpty(finalTableName)) {
+            finalTableName = getBuildLowerName(clasz.getSimpleName());
+        }
+        if(null != enableTimeSuffix && enableTimeSuffix.value()){
+            finalTableName = appendTimeSuffix(finalTableName, enableTimeSuffix.pattern());
+        }
+        return finalTableName;
+    }
+
+    // Rest of the code...
+}

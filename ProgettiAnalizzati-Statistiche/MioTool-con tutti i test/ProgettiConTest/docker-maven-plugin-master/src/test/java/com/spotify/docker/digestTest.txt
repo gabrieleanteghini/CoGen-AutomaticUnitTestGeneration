@@ -1,0 +1,81 @@
+package com.spotify.docker;
+
+// Merge Code
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class digestTest {
+
+    @Test
+    public void testDigest() {
+        DigestExtractingProgressHandler handler = new DigestExtractingProgressHandler(null);
+        String digest = "test-digest";
+
+        try {
+            java.lang.reflect.Field field = handler.getClass().getDeclaredField("digest");
+            field.setAccessible(true);
+            field.set(handler, digest);
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            e.printStackTrace();
+        }
+
+        assertEquals(digest, handler.digest());
+    }
+
+    @Test
+    public void testNoDigestSet() {
+        DigestExtractingProgressHandler handler = new DigestExtractingProgressHandler(null);
+        assertNull(handler.digest());
+    }
+
+    @Test
+    public void testNullDelegate() {
+        DigestExtractingProgressHandler handler = new DigestExtractingProgressHandler(null);
+        String digest = "test-digest";
+        handler.digest = digest;
+        assertEquals(digest, handler.digest());
+    }
+
+    @Test
+    public void testDelegateProgressWithDigest() throws DockerException {
+        ProgressHandler delegate = new ProgressHandler() {
+            @Override
+            public void progress(ProgressMessage message) throws DockerException {}
+        };
+        DigestExtractingProgressHandler handler = new DigestExtractingProgressHandler(delegate);
+        String digest = "test-digest";
+
+        ProgressMessage progressMessage = new ProgressMessage.Builder().digest(digest).build();
+        handler.progress(progressMessage);
+
+        assertEquals(digest, handler.digest());
+    }
+
+    @Test
+    public void testDelegateProgressWithoutDigest() throws DockerException {
+        ProgressHandler delegate = new ProgressHandler() {
+            @Override
+            public void progress(ProgressMessage message) throws DockerException {}
+        };
+        DigestExtractingProgressHandler handler = new DigestExtractingProgressHandler(delegate);
+
+        ProgressMessage progressMessage = new ProgressMessage.Builder().build();
+        handler.progress(progressMessage);
+
+        assertNull(handler.digest());
+    }
+}

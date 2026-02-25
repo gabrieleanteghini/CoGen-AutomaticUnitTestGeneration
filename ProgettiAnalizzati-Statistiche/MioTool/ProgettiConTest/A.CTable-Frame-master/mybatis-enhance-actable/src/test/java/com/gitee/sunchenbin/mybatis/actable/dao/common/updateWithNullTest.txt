@@ -1,0 +1,25 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.common;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class updateWithNullTest {
+
+    private BaseMysqlCRUDMapper mapper;
+
+    @BeforeEach
+    public void setUp() {
+        mapper = new BaseMysqlCRUDMapperImpl(); // Replace with the actual implementation class
+    }
+
+    @Test
+    public void testUpdateWithNull() {
+        SaveOrUpdateDataCommand command = new SaveOrUpdateDataCommand();
+        // Set the necessary parameters for the command object
+
+        // Call the method to be tested
+        assertDoesNotThrow(() -> {
+            mapper.updateWithNull(command);
+        });
+    }
+}

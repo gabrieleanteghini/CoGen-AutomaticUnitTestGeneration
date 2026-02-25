@@ -1,0 +1,42 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.system;
+
+// Import necessary packages
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import java.util.HashMap;
+import java.util.Map;
+
+public class modifyFieldsByMapTest {
+
+    @Test
+    void testModifyFieldsByMap() {
+        SysMysqlCreateTableManagerImpl manager = new SysMysqlCreateTableManagerImpl();
+        Map<String, TableConfig> modifyTableMap = new HashMap<>();
+        // Add necessary test data to modifyTableMap
+
+        manager.modifyFieldsByMap(modifyTableMap);
+
+        // Add assertions to test the behavior of the method
+    }
+
+    @Test
+    void testModifyFieldsByMap_EmptyMap() {
+        SysMysqlCreateTableManagerImpl manager = new SysMysqlCreateTableManagerImpl();
+        Map<String, TableConfig> modifyTableMap = new HashMap<>();
+
+        manager.modifyFieldsByMap(modifyTableMap);
+
+        // Add assertions to test the behavior when modifyTableMap is empty
+    }
+
+    @Test
+    void testModifyFieldsByMap_WithEntriesAndFieldProperties() {
+        SysMysqlCreateTableManagerImpl manager = new SysMysqlCreateTableManagerImpl();
+        Map<String, TableConfig> modifyTableMap = new HashMap<>();
+        // Add necessary test data to modifyTableMap
+
+        manager.modifyFieldsByMap(modifyTableMap);
+
+        // Add assertions to test the behavior when modifyTableMap contains entries and field properties
+    }
+}

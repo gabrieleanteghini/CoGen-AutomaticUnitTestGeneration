@@ -1,0 +1,21 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class addTableFieldTest {
+
+    @Test
+    public void testAddTableField() {
+        // Arrange
+        CreateMysqlTablesMapper mapper = new CreateMysqlTablesMapperImpl();
+        Map<String, Object> tableMap = new HashMap<>();
+        // Add necessary entries to tableMap
+
+        // Act
+        mapper.addTableField(tableMap);
+
+        // Assert
+        // Add assertions as required
+    }
+}

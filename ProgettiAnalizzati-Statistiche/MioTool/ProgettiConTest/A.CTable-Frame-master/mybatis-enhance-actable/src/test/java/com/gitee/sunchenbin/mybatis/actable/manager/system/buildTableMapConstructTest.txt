@@ -1,0 +1,108 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+import java.util.HashMap;
+import java.util.Map;
+
+public class buildTableMapConstructTest {
+
+    private static Map<String, Map<String, TableConfig>> createBaseTableMap() {
+        Map<String, Map<String, TableConfig>> baseTableMap = new HashMap<>();
+        // create map entries as needed
+        return baseTableMap;
+    }
+    
+    @Test
+    public void testBuildTableMapConstruct_existingTable_hasNoChanges() {
+        Class<?> clas = YourClass.class;
+        Map<String, Map<String, TableConfig>> baseTableMap = createBaseTableMap();
+        SysMysqlCreateTableManagerImpl instance = new SysMysqlCreateTableManagerImpl();
+        
+        assertDoesNotThrow(() -> {
+            instance.buildTableMapConstruct(clas, baseTableMap);
+        });
+        
+        assertAll("assert table map",
+            () -> assertTrue(baseTableMap.get(Constants.MODIFY_TABLE_PROPERTY_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.ADD_TABLE_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.REMOVE_TABLE_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.DROPKEY_TABLE_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.DROPINDEXANDUNIQUE_TABLE_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.ADDINDEX_TABLE_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.ADDUNIQUE_TABLE_MAP).isEmpty())
+        );
+    }
+
+    @Test
+    public void testBuildTableMapConstruct_newTable_hasChanges() {
+        Class<?> clas = YourClass.class;
+        Map<String, Map<String, TableConfig>> baseTableMap = createBaseTableMap();
+        baseTableMap.remove(Constants.NEW_TABLE_MAP); // Remove new table entry
+        SysMysqlCreateTableManagerImpl instance = new SysMysqlCreateTableManagerImpl();
+        
+        assertDoesNotThrow(() -> {
+            instance.buildTableMapConstruct(clas, baseTableMap);
+        });
+        
+        assertNotNull(baseTableMap.get(Constants.NEW_TABLE_MAP).get(tableName));
+        assertEquals(allFieldList, baseTableMap.get(Constants.NEW_TABLE_MAP).get(tableName).getFieldList());
+        
+        assertAll("assert table map",
+            () -> assertTrue(baseTableMap.get(Constants.MODIFY_TABLE_PROPERTY_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.ADD_TABLE_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.REMOVE_TABLE_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.DROPKEY_TABLE_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.DROPINDEXANDUNIQUE_TABLE_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.ADDINDEX_TABLE_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.ADDUNIQUE_TABLE_MAP).isEmpty())
+        );
+    }
+
+    @Test
+    public void testBuildTableMapConstruct_existingTable_hasChanges() {
+        Class<?> clas = YourClass.class;
+        Map<String, Map<String, TableConfig>> baseTableMap = createBaseTableMap();
+        SysMysqlCreateTableManagerImpl instance = new SysMysqlCreateTableManagerImpl();
+        
+        tableComment = "New Table Comment";
+        tableCharset = MySqlCharsetConstant.UTF8MB4;
+        tableEngine = MySqlEngineConstant.InnoDB;
+        
+        assertDoesNotThrow(() -> {
+            instance.buildTableMapConstruct(clas, baseTableMap);
+        });
+        
+        assertNotNull(baseTableMap.get(Constants.MODIFY_TABLE_PROPERTY_MAP).get(tableName));
+        assertEquals(tableComment, baseTableMap.get(Constants.MODIFY_TABLE_PROPERTY_MAP).get(tableName).getPropertyMap().get(SysMysqlTable.TABLE_COMMENT_KEY));
+        assertEquals(tableCharset.toString().toLowerCase(), baseTableMap.get(Constants.MODIFY_TABLE_PROPERTY_MAP).get(tableName).getPropertyMap().get(SysMysqlTable.TABLE_COLLATION_KEY));
+        assertEquals(tableEngine.toString(), baseTableMap.get(Constants.MODIFY_TABLE_PROPERTY_MAP).get(tableName).getPropertyMap().get(SysMysqlTable.TABLE_ENGINE_KEY));
+        
+        assertAll("assert table map",
+            () -> assertTrue(baseTableMap.get(Constants.NEW_TABLE_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.ADD_TABLE_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.REMOVE_TABLE_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.DROPKEY_TABLE_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.DROPINDEXANDUNIQUE_TABLE_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.ADDINDEX_TABLE_MAP).isEmpty()),
+            () -> assertTrue(baseTableMap.get(Constants.ADDUNIQUE_TABLE_MAP).isEmpty())
+        );
+    }
+    
+    @Test
+    public void testBuildTableMapConstruct() {
+        Class<?> clas1 = null;
+        Map<String, Map<String, TableConfig>> baseTableMap1 = null;
+        SysMysqlCreateTableManagerImpl instance1 = new SysMysqlCreateTableManagerImpl();
+        assertDoesNotThrow(() -> {
+            instance1.buildTableMapConstruct(clas1, baseTableMap1);
+        });
+        
+        Class<?> clas2 = YourClass.class;
+        Map<String, Map<String, TableConfig>> baseTableMap2 = createBaseTableMap();
+        SysMysqlCreateTableManagerImpl instance2 = new SysMysqlCreateTableManagerImpl();
+        assertDoesNotThrow(() -> {
+            instance2.buildTableMapConstruct(clas2, baseTableMap2);
+        });
+    }
+}

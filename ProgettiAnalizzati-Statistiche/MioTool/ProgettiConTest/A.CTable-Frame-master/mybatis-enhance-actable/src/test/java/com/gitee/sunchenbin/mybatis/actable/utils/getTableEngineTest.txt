@@ -1,0 +1,45 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import com.gitee.sunchenbin.mybatis.actable.utils.ColumnUtils;
+import com.gitee.sunchenbin.mybatis.actable.annotation.Table;
+import com.gitee.sunchenbin.mybatis.actable.annotation.TableEngine;
+
+public class getTableEngineTest {
+
+    @Test
+    public void testGetTableEngine() {
+        assertNull(ColumnUtils.getTableEngine(NoTableAnnotationClass.class));
+        assertEquals(MySqlEngineConstant.DEFAULT, ColumnUtils.getTableEngine(TableAnnotationWithDefaultEngineClass.class));
+        assertEquals(MySqlEngineConstant.INNODB, ColumnUtils.getTableEngine(TableAnnotationWithEngineClass.class));
+        assertEquals("my_engine", ColumnUtils.getTableEngine(TableAnnotationWithEngineAnnotationClass.class));
+        assertEquals("my_engine", ColumnUtils.getTableEngine(NoTableAnnotationWithEngineAnnotationClass.class));
+        assertEquals(MySqlEngineConstant.DEFAULT, ColumnUtils.getTableEngine(TableAnnotationWithUnknownEngineClass.class));
+        assertEquals(MySqlEngineConstant.DEFAULT, ColumnUtils.getTableEngine(TableAnnotationWithEmptyEngineClass.class));
+        assertEquals(MySqlEngineConstant.DEFAULT, ColumnUtils.getTableEngine(TableAnnotationWithBlankEngineClass.class));
+    }
+
+    private static class NoTableAnnotationClass {}
+
+    @Table
+    private static class TableAnnotationWithDefaultEngineClass {}
+
+    @Table(engine = MySqlEngineConstant.INNODB)
+    private static class TableAnnotationWithEngineClass {}
+
+    @TableEngine("my_engine")
+    private static class TableAnnotationWithEngineAnnotationClass {}
+
+    @TableEngine("my_engine")
+    private static class NoTableAnnotationWithEngineAnnotationClass {}
+
+    @Table(engine = "unknown_engine")
+    private static class TableAnnotationWithUnknownEngineClass {}
+
+    @Table(engine = "")
+    private static class TableAnnotationWithEmptyEngineClass {}
+
+    @Table(engine = "  ")
+    private static class TableAnnotationWithBlankEngineClass {}
+}

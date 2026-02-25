@@ -1,0 +1,27 @@
+package com.gitee.sunchenbin.mybatis.actable.command;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class setPageSizeTest {
+
+    @Test
+    public void testSetPageSize() {
+        BaseModel baseModel = new BaseModel();
+
+        // Test with positive value
+        int pageSize = 20;
+        baseModel.setPageSize(pageSize);
+        assertEquals(pageSize, baseModel.getPageSize());
+
+        // Test with zero value
+        pageSize = 0;
+        baseModel.setPageSize(pageSize);
+        assertEquals(pageSize, baseModel.getPageSize());
+
+        // Test with negative value
+        pageSize = -10;
+        baseModel.setPageSize(pageSize);
+        assertEquals(pageSize, baseModel.getPageSize());
+    }
+}

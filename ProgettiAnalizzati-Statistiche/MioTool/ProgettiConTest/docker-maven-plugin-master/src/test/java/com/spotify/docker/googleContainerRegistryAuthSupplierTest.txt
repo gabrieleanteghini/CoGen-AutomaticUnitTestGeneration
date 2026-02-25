@@ -1,0 +1,93 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class googleContainerRegistryAuthSupplierTest {
+    private TestClass testObject;
+
+    @Before
+    public void setup() {
+        testObject = new TestClass();
+    }
+
+    @Test
+    public void testGoogleContainerRegistryAuthSupplierWithCredentialsFile() {
+        String googleCredentialsPath = "/path/to/credentials/file";
+        System.setEnv("DOCKER_GOOGLE_CREDENTIALS", googleCredentialsPath);
+        try {
+            RegistryAuthSupplier result = testObject.googleContainerRegistryAuthSupplier();
+            assertNotNull(result);
+        } catch (MojoExecutionException e) {
+            fail("An exception occurred: " + e.getMessage());
+        }
+    }
+
+    @Test
+    public void testGoogleContainerRegistryAuthSupplierWithApplicationDefaultCredentials() {
+        System.setEnv("DOCKER_GOOGLE_CREDENTIALS", null);
+        try {
+            RegistryAuthSupplier result = testObject.googleContainerRegistryAuthSupplier();
+            assertNotNull(result);
+        } catch (MojoExecutionException e) {
+            fail("An exception occurred: " + e.getMessage());
+        }
+    }
+
+    @Test
+    public void testGoogleContainerRegistryAuthSupplierWithNoCredentials() {
+        System.setEnv("DOCKER_GOOGLE_CREDENTIALS", null);
+        try {
+            RegistryAuthSupplier result = testObject.googleContainerRegistryAuthSupplier();
+            assertNull(result);
+        } catch (MojoExecutionException e) {
+            fail("An exception occurred: " + e.getMessage());
+        }
+    }
+
+    @Test
+    public void testGoogleContainerRegistryAuthSupplierWithInvalidCredentialsFile() {
+        String googleCredentialsPath = "/path/to/invalid/credentials/file";
+        System.setEnv("DOCKER_GOOGLE_CREDENTIALS", googleCredentialsPath);
+        try {
+            RegistryAuthSupplier result = testObject.googleContainerRegistryAuthSupplier();
+            assertNull(result);
+        } catch (MojoExecutionException e) {
+            fail("An exception occurred: " + e.getMessage());
+        }
+    }
+
+    @Test
+    public void testGoogleContainerRegistryAuthSupplierWithNullCredentialsPath() {
+        System.setEnv("DOCKER_GOOGLE_CREDENTIALS", null);
+        try {
+            RegistryAuthSupplier result = testObject.googleContainerRegistryAuthSupplier();
+            assertNull(result);
+        } catch (MojoExecutionException e) {
+            fail("An exception occurred: " + e.getMessage());
+        }
+    }
+
+    @Test
+    public void testGoogleContainerRegistryAuthSupplierWithEmptyCredentialsPath() {
+        System.setEnv("DOCKER_GOOGLE_CREDENTIALS", "");
+        try {
+            RegistryAuthSupplier result = testObject.googleContainerRegistryAuthSupplier();
+            assertNull(result);
+        } catch (MojoExecutionException e) {
+            fail("An exception occurred: " + e.getMessage());
+        }
+    }
+}

@@ -1,0 +1,65 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+import java.util.*;
+
+public class dropIndexAndUniqueByMapTest {
+
+    @Test
+    public void testDropIndexAndUniqueByMap() {
+        // Test case 1: dropIndexAndUniqueMap is empty
+        Map<String, TableConfig> dropIndexAndUniqueMap1 = new HashMap<>();
+        sysMysqlCreateTableManagerImpl.dropIndexAndUniqueByMap(dropIndexAndUniqueMap1);
+        // Add assertions for validation
+        
+        // Test case 2: dropIndexAndUniqueMap has entries
+        Map<String, TableConfig> dropIndexAndUniqueMap2 = new HashMap<>();
+        // Add entries to dropIndexAndUniqueMap2
+        sysMysqlCreateTableManagerImpl.dropIndexAndUniqueByMap(dropIndexAndUniqueMap2);
+        // Add assertions for validation
+        
+        // Test case 3: Add more test cases as needed
+    }
+
+    @Test
+    public void testDropIndexAndUniqueByMap_WithNullMap() {
+        sysMysqlCreateTableManagerImpl.dropIndexAndUniqueByMap(null);
+        // Assertion: No exception should be thrown
+    }
+
+    @Test
+    public void testDropIndexAndUniqueByMap_WithEmptyMap() {
+        Map<String, TableConfig> dropIndexAndUniqueMap = new HashMap<>();
+        sysMysqlCreateTableManagerImpl.dropIndexAndUniqueByMap(dropIndexAndUniqueMap);
+        // Assertion: No exception should be thrown
+    }
+
+    @Test
+    public void testDropIndexAndUniqueByMap_WithNonEmptyMap() {
+        Map<String, TableConfig> dropIndexAndUniqueMap = new HashMap<>();
+        TableConfig tableConfig = new TableConfig();
+        // Add necessary setup code for tableConfig
+
+        dropIndexAndUniqueMap.put("tableName", tableConfig);
+
+        sysMysqlCreateTableManagerImpl.dropIndexAndUniqueByMap(dropIndexAndUniqueMap);
+        // Add assertions for validation
+    }
+
+    @Test
+    public void testDropIndexAndUniqueByMap_WithInvalidConfigInMap() {
+        Map<String, TableConfig> dropIndexAndUniqueMap = new HashMap<>();
+        TableConfig tableConfig = new TableConfig();
+        // Add necessary setup code for tableConfig
+
+        // Set a null entry in the list of tableConfig
+        tableConfig.setList(Arrays.asList("index1", null, "index2"));
+
+        dropIndexAndUniqueMap.put("tableName", tableConfig);
+
+        sysMysqlCreateTableManagerImpl.dropIndexAndUniqueByMap(dropIndexAndUniqueMap);
+        // Assertion: Handling of null entry should not cause an exception
+        // Add assertions for validation
+    }
+}

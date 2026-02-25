@@ -1,0 +1,23 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.common;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+public class deleteTest {
+
+    private BaseCRUDMapper baseCRUDMapper = new BaseCRUDMapperImpl();
+
+    @Test
+    public void testDelete() {
+        // Create a sample tableMap
+        Map<Object, Object> tableMap = new HashMap<>();
+        // Add necessary attributes to the tableMap
+        
+        // Call the delete method
+        int result = baseCRUDMapper.delete(tableMap);
+
+        // Assert the result
+        assertEquals(expectedResult, result);
+    }
+
+}

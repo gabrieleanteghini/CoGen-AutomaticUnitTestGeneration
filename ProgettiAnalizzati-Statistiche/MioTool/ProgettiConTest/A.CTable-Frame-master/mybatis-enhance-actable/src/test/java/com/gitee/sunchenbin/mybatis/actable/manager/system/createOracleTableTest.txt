@@ -1,0 +1,38 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class createOracleTableTest {
+
+    private SysOracleCreateTableManagerImpl sysOracleCreateTableManagerImpl;
+
+    @BeforeEach
+    void setUp() {
+        sysOracleCreateTableManagerImpl = new SysOracleCreateTableManagerImpl();
+    }
+    
+    @Test
+    void testCreateOracleTable_WhenTableAutoIsNone_ExpectNoAction() {
+        sysOracleCreateTableManagerImpl.setTableAuto("none");
+        sysOracleCreateTableManagerImpl.createOracleTable();
+    }
+
+    @Test
+    void testCreateOracleTable_WhenTableAutoIsNotNone_ExpectAction() {
+        sysOracleCreateTableManagerImpl.setTableAuto("create");
+        sysOracleCreateTableManagerImpl.createOracleTable();
+    }
+
+    @Test
+    void testCreateOracleTable_WhenTableAutoIsUpdate_ExpectUpdate() {
+        sysOracleCreateTableManagerImpl.setTableAuto("update");
+        sysOracleCreateTableManagerImpl.createOracleTable();
+    }
+
+    @Test
+    void testCreateOracleTable_WhenTableAutoIsInvalid_ExpectNoAction() {
+        sysOracleCreateTableManagerImpl.setTableAuto("invalid");
+        sysOracleCreateTableManagerImpl.createOracleTable();
+    }
+}

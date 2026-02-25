@@ -1,0 +1,40 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+public class addTableUniqueTest {
+  
+  @Test
+  public void testAddTableUnique() {
+    // Test case 1
+    {
+      // Prepare test input
+      CreateMysqlTablesMapper mapper = new CreateMysqlTablesMapperImpl();
+      Map<String, Object> tableMap = new HashMap<>();
+      // Set tableMap values
+      
+      // Perform the test
+      mapper.addTableUnique(tableMap);
+      
+      // Check the result
+      // Add assertions
+    }
+    
+    // Test case 2
+    {
+      // Prepare test input
+      CreateMysqlTablesMapper mapper = new CreateMysqlTablesMapperImpl();
+      Map<String, Object> tableMap = new HashMap<>();
+      // Set tableMap values
+      
+      // Perform the test
+      mapper.addTableUnique(tableMap);
+      
+      // Check the result
+      // Add assertions
+    }
+
+    // Add more test cases if needed
+  }
+}

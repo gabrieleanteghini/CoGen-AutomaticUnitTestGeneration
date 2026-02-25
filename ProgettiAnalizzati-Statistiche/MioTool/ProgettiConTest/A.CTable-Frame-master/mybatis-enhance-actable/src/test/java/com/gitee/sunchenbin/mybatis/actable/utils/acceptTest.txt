@@ -1,0 +1,34 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class acceptTest {
+
+    @Test
+    public void testAccept() {
+        // Test when file is a directory and recursive is true
+        File dir1 = new File("/path/to/directory");
+        FileFilter filter1 = new FileFilter();
+        assertTrue(filter1.accept(dir1));
+
+        // Test when file is a directory and recursive is false
+        File dir2 = new File("/path/to/directory");
+        FileFilter filter2 = new FileFilter();
+        assertFalse(filter2.accept(dir2));
+
+        // Test when file is a java class file
+        File file = new File("/path/to/TestClass.class");
+        FileFilter filter3 = new FileFilter();
+        assertTrue(filter3.accept(file));
+
+        // Test when file is not a java class file
+        File file2 = new File("/path/to/NotAClass.txt");
+        FileFilter filter4 = new FileFilter();
+        assertFalse(filter4.accept(file2));
+
+        // Test when file is null
+        FileFilter filter5 = new FileFilter();
+        assertFalse(filter5.accept(null));
+    }
+}

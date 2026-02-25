@@ -1,0 +1,27 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.common;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class selectCountTest {
+
+    private BaseCRUDMapper mapper;
+
+    @BeforeEach
+    public void setUp() {
+        mapper = new BaseCRUDMapperImpl(); // Replace with actual implementation class
+    }
+
+    @Test
+    public void testSelectCount() {
+        // Prepare test data
+        Map<Object, Object> tableMap = new HashMap<>();
+        // Add necessary fields to the tableMap
+        
+        // Execute the method
+        int result = mapper.selectCount(tableMap);
+
+        // Verify the result
+        assertEquals(expectedResult, result);
+    }
+}

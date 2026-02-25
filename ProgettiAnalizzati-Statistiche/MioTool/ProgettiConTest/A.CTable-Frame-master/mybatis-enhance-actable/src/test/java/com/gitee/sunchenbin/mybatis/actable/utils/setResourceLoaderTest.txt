@@ -1,0 +1,61 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class setResourceLoaderTest {
+
+    @Test
+    public void testSetResourceLoader() {
+        // Create an instance of ClassScaner
+        ClassScaner classScaner = new ClassScaner();
+        
+        // Set the resource loader
+        classScaner.setResourceLoader(resourceLoader);
+        
+        // Test if the resource loader is set correctly
+        assertSame(resourceLoader, classScaner.getResourceLoader());
+    }
+
+    @Test
+    public void testSetResourceLoaderWithNull() {
+        // Create an instance of ClassScaner
+        ClassScaner classScaner = new ClassScaner();
+        
+        // Set the resource loader to null
+        classScaner.setResourceLoader(null);
+        
+        // Test if the resource loader is null
+        assertNull(classScaner.getResourceLoader());
+    }
+
+    @Test
+    public void testSetResourceLoaderWithDifferentResourceLoader() {
+        // Create an instance of ClassScaner
+        ClassScaner classScaner = new ClassScaner();
+        
+        // Create a different resource loader
+        ResourceLoader resourceLoader = new PathMatchingResourcePatternResolver();
+        
+        // Set the resource loader
+        classScaner.setResourceLoader(resourceLoader);
+        
+        // Test if the resource loader is set correctly
+        assertSame(resourceLoader, classScaner.getResourceLoader());
+    }
+
+    @Test
+    public void testSetResourceLoaderWithCustomResourceLoader() {
+        // Create an instance of ClassScaner
+        ClassScaner classScaner = new ClassScaner();
+        
+        // Create a custom resource loader
+        ResourceLoader resourceLoader = new CustomResourceLoader();
+        
+        // Set the resource loader
+        classScaner.setResourceLoader(resourceLoader);
+        
+        // Test if the resource loader is set correctly
+        assertSame(resourceLoader, classScaner.getResourceLoader());
+    }
+}

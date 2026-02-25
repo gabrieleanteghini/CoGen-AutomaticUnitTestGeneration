@@ -1,0 +1,83 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class registryAuthTest {
+
+    private SampleClass sampleClass;
+
+    @Before
+    public void setUp() {
+        sampleClass = new SampleClass();
+    }
+
+    @Test
+    public void testRegistryAuth() {
+        assertNull(sampleClass.registryAuth());
+
+        sampleClass.setServerId("testServerId");
+        assertNull(sampleClass.registryAuth());
+
+        sampleClass.setSettings(new Settings());
+        assertNull(sampleClass.registryAuth());
+
+        sampleClass.getSettings().addServer(new Server());
+        assertNull(sampleClass.registryAuth());
+
+        Server server = new Server();
+        server.setUsername("testUsername");
+        server.setPassword("testPassword");
+        sampleClass.getSettings().addServer(server);
+        assertNotNull(sampleClass.registryAuth());
+
+        assertNotNull(sampleClass.registryAuth());
+
+        server.setUsername("");
+        assertNull(sampleClass.registryAuth());
+
+        server.setUsername("testUsername");
+        server.setEmail("");
+        assertNotNull(sampleClass.registryAuth());
+
+        server.setEmail("testEmail");
+        server.setPassword("");
+        assertNotNull(sampleClass.registryAuth());
+
+        server.setPassword("testPassword");
+        assertNull(sampleClass.registryAuth());
+
+        server.setServerAddress("testRegistryUrl");
+        assertNotNull(sampleClass.registryAuth());
+
+        sampleClass.setServerId(null);
+        assertNull(sampleClass.registryAuth());
+
+        sampleClass.setServerId("");
+        assertNull(sampleClass.registryAuth());
+
+        sampleClass.getSettings().addServer(null);
+        assertNull(sampleClass.registryAuth());
+
+        server = new Server();
+        sampleClass.getSettings().addServer(server);
+        assertNull(sampleClass.registryAuth());
+
+        server.setUsername("testUsername");
+        server.setPassword("testPassword");
+        server.setServerAddress("testRegistryUrl");
+        assertNotNull(sampleClass.registryAuth());
+    }
+}

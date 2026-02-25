@@ -1,0 +1,93 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.handler;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class startHandlerTest {
+
+    private StartUpHandlerImpl startUpHandler;
+
+    @BeforeEach
+    void setUp() {
+        startUpHandler = new StartUpHandlerImpl();
+    }
+
+    @AfterEach
+    void tearDown() {
+        startUpHandler = null;
+    }
+
+    @Test
+    void testStartHandlerWithMysqlDatabase() {
+        assertDoesNotThrow(() -> {
+            startUpHandler.startHandler();
+        });
+    }
+
+    @Test
+    void testStartHandlerWithOracleDatabase() {
+        // Set database type to oracle
+        StartUpHandlerImpl.ORACLE = "oracle";
+        assertDoesNotThrow(() -> {
+            startUpHandler.startHandler();
+        });
+        // Reset database type back to the original value
+        StartUpHandlerImpl.ORACLE = "mysql";
+    }
+
+    @Test
+    void testStartHandlerWithSqlServerDatabase() {
+        // Set database type to sqlserver
+        StartUpHandlerImpl.SQLSERVER = "sqlserver";
+        assertDoesNotThrow(() -> {
+            startUpHandler.startHandler();
+        });
+        // Reset database type back to the original value
+        StartUpHandlerImpl.SQLSERVER = "mysql";
+    }
+
+    @Test
+    void testStartHandlerWithPostgresqlDatabase() {
+        // Set database type to postgresql
+        StartUpHandlerImpl.POSTGRESQL = "postgresql";
+        assertDoesNotThrow(() -> {
+            startUpHandler.startHandler();
+        });
+        // Reset database type back to the original value
+        StartUpHandlerImpl.POSTGRESQL = "mysql";
+    }
+
+    @Test
+    void testStartHandlerWithUnknownDatabase() {
+        // Set database type to unknown
+        StartUpHandlerImpl.databaseType = "unknown";
+        assertDoesNotThrow(() -> {
+            startUpHandler.startHandler();
+        });
+        // Reset database type back to the original value
+        StartUpHandlerImpl.databaseType = null;
+    }
+
+    // Additional tests
+    @Test
+    void testStartHandlerWithEmptyDatabaseType() {
+        // Set database type to empty string
+        StartUpHandlerImpl.databaseType = "";
+        assertDoesNotThrow(() -> {
+            startUpHandler.startHandler();
+        });
+        // Reset database type back to the original value
+        StartUpHandlerImpl.databaseType = null;
+    }
+
+    @Test
+    void testStartHandlerWithInvalidDatabaseType() {
+        // Set database type to invalid type
+        StartUpHandlerImpl.databaseType = "invalid";
+        assertDoesNotThrow(() -> {
+            startUpHandler.startHandler();
+        });
+        // Reset database type back to the original value
+        StartUpHandlerImpl.databaseType = null;
+    }
+}

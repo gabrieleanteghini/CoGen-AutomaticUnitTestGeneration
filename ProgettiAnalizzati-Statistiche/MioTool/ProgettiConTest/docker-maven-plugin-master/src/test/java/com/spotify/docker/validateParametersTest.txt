@@ -1,0 +1,147 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+import java.util.ArrayList;
+
+public class validateParametersTest {
+    private BuildMojo buildMojo;
+
+    @Before
+    public void setup() {
+        buildMojo = new BuildMojo();
+    }
+
+    @Test
+    public void testValidateParameters_baseImageNotNull() {
+        buildMojo.dockerDirectory = null;
+        buildMojo.baseImage = "exampleBaseImage";
+        assertDoesNotThrow(() -> buildMojo.validateParameters());
+    }
+
+    @Test
+    public void testValidateParameters_dockerDirectoryNotNull_baseImageNotNull() {
+        buildMojo.dockerDirectory = "exampleDockerDirectory";
+        buildMojo.baseImage = "exampleBaseImage";
+        assertThrows(MojoExecutionException.class, () -> buildMojo.validateParameters());
+    }
+
+    @Test
+    public void testValidateParameters_dockerDirectoryNotNull_baseImageNull() {
+        buildMojo.dockerDirectory = "exampleDockerDirectory";
+        buildMojo.baseImage = null;
+        assertDoesNotThrow(() -> buildMojo.validateParameters());
+    }
+
+    @Test
+    public void testValidateParameters_dockerDirectoryNotNull_maintainerNotNull() {
+        buildMojo.dockerDirectory = "exampleDockerDirectory";
+        buildMojo.maintainer = "exampleMaintainer";
+        assertThrows(MojoExecutionException.class, () -> buildMojo.validateParameters());
+    }
+
+    @Test
+    public void testValidateParameters_dockerDirectoryNotNull_entryPointNotNull() {
+        buildMojo.dockerDirectory = "exampleDockerDirectory";
+        buildMojo.entryPoint = "exampleEntryPoint";
+        assertThrows(MojoExecutionException.class, () -> buildMojo.validateParameters());
+    }
+
+    @Test
+    public void testValidateParameters_dockerDirectoryNotNull_cmdNotNull() {
+        buildMojo.dockerDirectory = "exampleDockerDirectory";
+        buildMojo.cmd = "exampleCmd";
+        assertThrows(MojoExecutionException.class, () -> buildMojo.validateParameters());
+    }
+
+    @Test
+    public void testValidateParameters_dockerDirectoryNotNull_runListNotEmpty() {
+        buildMojo.dockerDirectory = "exampleDockerDirectory";
+        buildMojo.runList = new ArrayList<>();
+        assertThrows(MojoExecutionException.class, () -> buildMojo.validateParameters());
+    }
+
+    @Test
+    public void testValidateParameters_dockerDirectoryNotNull_workdirNotNull() {
+        buildMojo.dockerDirectory = "exampleDockerDirectory";
+        buildMojo.workdir = "exampleWorkdir";
+        assertThrows(MojoExecutionException.class, () -> buildMojo.validateParameters());
+    }
+
+    @Test
+    public void testValidateParameters_dockerDirectoryNotNull_userNotNull() {
+        buildMojo.dockerDirectory = "exampleDockerDirectory";
+        buildMojo.user = "exampleUser";
+        assertThrows(MojoExecutionException.class, () -> buildMojo.validateParameters());
+    }
+    
+    // Additional tests for missing scenarios
+    @Test
+    public void testValidateParameters_dockerDirectoryNull_baseImageNull() {
+        buildMojo.dockerDirectory = null;
+        buildMojo.baseImage = null;
+        assertThrows(MojoExecutionException.class, () -> buildMojo.validateParameters());
+    }
+
+    @Test
+    public void testValidateParameters_dockerDirectoryNull_baseImageNotNull() {
+        buildMojo.dockerDirectory = null;
+        buildMojo.baseImage = "exampleBaseImage";
+        assertThrows(MojoExecutionException.class, () -> buildMojo.validateParameters());
+    }
+
+    @Test
+    public void testValidateParameters_dockerDirectoryNull_maintainerNotNull() {
+        buildMojo.dockerDirectory = null;
+        buildMojo.maintainer = "exampleMaintainer";
+        assertThrows(MojoExecutionException.class, () -> buildMojo.validateParameters());
+    }
+
+    @Test
+    public void testValidateParameters_dockerDirectoryNull_entryPointNotNull() {
+        buildMojo.dockerDirectory = null;
+        buildMojo.entryPoint = "exampleEntryPoint";
+        assertThrows(MojoExecutionException.class, () -> buildMojo.validateParameters());
+    }
+
+    @Test
+    public void testValidateParameters_dockerDirectoryNull_cmdNotNull() {
+        buildMojo.dockerDirectory = null;
+        buildMojo.cmd = "exampleCmd";
+        assertThrows(MojoExecutionException.class, () -> buildMojo.validateParameters());
+    }
+
+    @Test
+    public void testValidateParameters_dockerDirectoryNull_runListNotEmpty() {
+        buildMojo.dockerDirectory = null;
+        buildMojo.runList = new ArrayList<>();
+        assertThrows(MojoExecutionException.class, () -> buildMojo.validateParameters());
+    }
+
+    @Test
+    public void testValidateParameters_dockerDirectoryNull_workdirNotNull() {
+        buildMojo.dockerDirectory = null;
+        buildMojo.workdir = "exampleWorkdir";
+        assertThrows(MojoExecutionException.class, () -> buildMojo.validateParameters());
+    }
+
+    @Test
+    public void testValidateParameters_dockerDirectoryNull_userNotNull() {
+        buildMojo.dockerDirectory = null;
+        buildMojo.user = "exampleUser";
+        assertThrows(MojoExecutionException.class, () -> buildMojo.validateParameters());
+    }
+}

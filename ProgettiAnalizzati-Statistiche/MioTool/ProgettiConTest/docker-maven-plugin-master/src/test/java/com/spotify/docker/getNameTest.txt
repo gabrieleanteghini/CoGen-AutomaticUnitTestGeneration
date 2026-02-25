@@ -1,0 +1,34 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class getNameTest {
+
+  @Test
+  public void testGetName() {
+    // Creating a CompositeImageName object
+    List<String> imageTags = new ArrayList<>();
+    imageTags.add("tag1");
+    imageTags.add("tag2");
+    CompositeImageName compositeImageName = CompositeImageName.create("image:name", imageTags);
+
+    // Getting the name using getName() method
+    String name = compositeImageName.getName();
+
+    // Asserting that the returned name is correct
+    assertEquals("image:name", name);
+  }
+}

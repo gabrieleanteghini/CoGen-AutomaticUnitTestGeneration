@@ -1,0 +1,58 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class applyTest {
+
+    @Test
+    public void testApply() {
+        ClassName obj = new ClassName();
+        RegistryAuthSupplier input = new RegistryAuthSupplier(); // replace with valid input
+        String result = obj.apply(input);
+        assertEquals("expectedResult", result); // replace "expectedResult" with the expected result
+    }
+
+    @Test
+    public void testApplyWithNullInput() {
+        ClassName obj = new ClassName();
+        String result = obj.apply(null);
+        assertNull(result);
+    }
+
+    @Test
+    public void testApplyWithDifferentRegistryAuthSupplierTypes() {
+        ClassName obj = new ClassName();
+
+        // Test with different types of RegistryAuthSupplier inputs
+        RegistryAuthSupplier input1 = new RegistryAuthSupplier();
+        String result1 = obj.apply(input1);
+        assertEquals("RegistryAuthSupplier", result1);
+
+        RegistryAuthSupplier input2 = new RegistryAuthSupplierCustom();
+        String result2 = obj.apply(input2);
+        assertEquals("RegistryAuthSupplierCustom", result2);
+
+        // Add more test cases with different RegistryAuthSupplier types if needed
+    }
+
+    @Test
+    public void testApplyWithValidInput() {
+        ClassName obj = new ClassName();
+        RegistryAuthSupplier input = new RegistryAuthSupplier(); // replace with valid input
+        String result = obj.apply(input);
+        assertEquals("RegistryAuthSupplier", result); // replace "RegistryAuthSupplier" with the expected result
+    }
+}

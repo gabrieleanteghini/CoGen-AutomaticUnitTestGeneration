@@ -1,0 +1,115 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class getTableCharsetTest {
+
+    @Test
+    void testGetTableCharset_withTableCharset() {
+public class getTableCharsetTest {
+            @TableCharset("UTF-8")
+public class getTableCharsetTest {
+            }
+        }
+        MySqlCharsetConstant charset = ColumnUtils.getTableCharset(TestClass.ExampleTable.class);
+
+        assertEquals("UTF-8", charset);
+    }
+
+    @Test
+    void testGetTableCharset_withTableAnnotationCharset() {
+public class getTableCharsetTest {
+            @Table(charset = MySqlCharsetConstant.LATIN1)
+public class getTableCharsetTest {
+            }
+        }
+        MySqlCharsetConstant charset = ColumnUtils.getTableCharset(TestClass.ExampleTable.class);
+
+        assertEquals(MySqlCharsetConstant.LATIN1, charset);
+    }
+
+    @Test
+    void testGetTableCharset_withNoCharsetAnnotations() {
+public class getTableCharsetTest {
+            @Table
+public class getTableCharsetTest {
+            }
+        }
+        MySqlCharsetConstant charset = ColumnUtils.getTableCharset(TestClass.ExampleTable.class);
+
+        assertNull(charset);
+    }
+
+    @Test
+    void testGetTableCharset_withNoTableAnnotation() {
+public class getTableCharsetTest {
+public class getTableCharsetTest {
+            }
+        }
+        MySqlCharsetConstant charset = ColumnUtils.getTableCharset(TestClass.ExampleTable.class);
+
+        assertNull(charset);
+    }
+
+    @Test
+    void testGetTableCharset_withEmptyCharsetInTableAnnotation() {
+public class getTableCharsetTest {
+            @Table(charset = "")
+public class getTableCharsetTest {
+            }
+        }
+        MySqlCharsetConstant charset = ColumnUtils.getTableCharset(TestClass.ExampleTable.class);
+
+        assertNull(charset);
+    }
+
+    @Test
+    void testGetTableCharset_withEmptyCharsetInTableCharsetAnnotation() {
+public class getTableCharsetTest {
+            @TableCharset("")
+public class getTableCharsetTest {
+            }
+        }
+        MySqlCharsetConstant charset = ColumnUtils.getTableCharset(TestClass.ExampleTable.class);
+
+        assertNull(charset);
+    }
+
+    @Test
+    void testGetTableCharset_withCharsetOnlyInTableAnnotation() {
+public class getTableCharsetTest {
+            @Table(charset = MySqlCharsetConstant.UTF8)
+public class getTableCharsetTest {
+            }
+        }
+        MySqlCharsetConstant charset = ColumnUtils.getTableCharset(TestClass.ExampleTable.class);
+
+        assertEquals(MySqlCharsetConstant.UTF8, charset);
+    }
+
+    @Test
+    void testGetTableCharset_withCharsetOnlyInTableCharsetAnnotation() {
+public class getTableCharsetTest {
+            @TableCharset(MySqlCharsetConstant.LATIN1)
+public class getTableCharsetTest {
+            }
+        }
+        MySqlCharsetConstant charset = ColumnUtils.getTableCharset(TestClass.ExampleTable.class);
+
+        assertEquals(MySqlCharsetConstant.LATIN1, charset);
+    }
+
+    @Test
+    void testGetTableCharset_withCharsetInBothTableAndTableCharsetAnnotations() {
+public class getTableCharsetTest {
+            @Table(charset = MySqlCharsetConstant.UTF8)
+            @TableCharset(MySqlCharsetConstant.LATIN1)
+public class getTableCharsetTest {
+            }
+        }
+        MySqlCharsetConstant charset = ColumnUtils.getTableCharset(TestClass.ExampleTable.class);
+
+        assertEquals(MySqlCharsetConstant.UTF8, charset);
+    }
+}

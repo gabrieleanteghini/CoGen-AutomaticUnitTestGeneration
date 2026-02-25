@@ -1,0 +1,48 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class getCommentTest {
+
+    @Test
+    public void testGetComment() {
+        // Test when field has both Column and ColumnComment annotations with non-empty comment values
+        ColumnUtils columnUtils = new ColumnUtils();
+        Field field = // Create a Field object with Column and ColumnComment annotations
+        Class<?> clasz = // Create a Class object
+        String expected = // expected comment value
+        String actual = columnUtils.getComment(field, clasz);
+        assertEquals(expected, actual);
+
+        // Test when field has Column annotation with non-empty comment value, but no ColumnComment annotation
+        field = // Create a Field object with only Column annotation
+        expected = // expected comment value
+        actual = columnUtils.getComment(field, clasz);
+        assertEquals(expected, actual);
+
+        // Test when field has ColumnComment annotation with non-empty comment value, but no Column annotation
+        field = // Create a Field object with only ColumnComment annotation
+        expected = // expected comment value
+        actual = columnUtils.getComment(field, clasz);
+        assertEquals(expected, actual);
+
+        // Test when field does not have any annotations
+        field = // Create a Field object without any annotations
+        expected = "";
+        actual = columnUtils.getComment(field, clasz);
+        assertEquals(expected, actual);
+
+        // Test when field has ColumnComment annotation with empty comment value
+        field = // Create a Field object with only ColumnComment annotation and empty comment value
+        expected = "";
+        actual = columnUtils.getComment(field, clasz);
+        assertEquals(expected, actual);
+
+        // Test when field has Column annotation with empty comment value
+        field = // Create a Field object with only Column annotation and empty comment value
+        expected = "";
+        actual = columnUtils.getComment(field, clasz);
+        assertEquals(expected, actual);
+    }
+}

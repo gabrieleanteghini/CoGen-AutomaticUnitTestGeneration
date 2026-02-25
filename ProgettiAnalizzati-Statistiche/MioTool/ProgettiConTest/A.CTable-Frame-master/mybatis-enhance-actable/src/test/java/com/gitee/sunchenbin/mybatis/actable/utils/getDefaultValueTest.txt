@@ -1,0 +1,84 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class getDefaultValueTest {
+
+    @Test
+    public void testGetDefaultValue_withNonNullColumnAndNoDefaultValueAnnotation_shouldReturnNull() {
+        Field field = getField();
+        Class<?> clasz = getClass();
+        String result = ColumnUtils.getDefaultValue(field, clasz);
+        assertNull(result);
+    }
+
+    @Test
+    public void testGetDefaultValue_withNonNullColumnAndNonEmptyDefaultValue_shouldReturnColumnDefaultValue() {
+        Field field = getField();
+        Class<?> clasz = getClass();
+        ColumnUtils.setDefaultColumnDefaultValue("default");
+        String result = ColumnUtils.getDefaultValue(field, clasz);
+        assertEquals("default", result);
+    }
+
+    @Test
+    public void testGetDefaultValue_withNonNullColumnAndEmptyDefaultValue_shouldReturnColumnDefaultValue() {
+        Field field = getField();
+        Class<?> clasz = getClass();
+        ColumnUtils.setDefaultColumnDefaultValue("");
+        String result = ColumnUtils.getDefaultValue(field, clasz);
+        assertEquals("", result);
+    }
+
+    @Test
+    public void testGetDefaultValue_withNullColumnAndDefaultValueAnnotation_shouldReturnDefaultValueAnnotationValue() {
+        Field field = getField();
+        Class<?> clasz = getClass();
+        ColumnUtils.setDefaultColumnDefaultValue(null);
+        DefaultValue defaultValue = getDefaultValueAnnotation("default");
+        String result = ColumnUtils.getDefaultValue(field, clasz);
+        assertEquals("default", result);
+    }
+
+    @Test
+    public void testGetDefaultValue_withNullColumnAndNoDefaultValueAnnotation_shouldReturnNull() {
+        Field field = getField();
+        Class<?> clasz = getClass();
+        ColumnUtils.setDefaultColumnDefaultValue(null);
+        String result = ColumnUtils.getDefaultValue(field, clasz);
+        assertNull(result);
+    }
+
+    @Test
+    public void testGetDefaultValue_withNullFieldAndNonNullClass_shouldReturnNull() {
+        Field field = null;
+        Class<?> clasz = getClass();
+        String result = ColumnUtils.getDefaultValue(field, clasz);
+        assertNull(result);
+    }
+
+    @Test
+    public void testGetDefaultValue_withNonNullFieldAndNullClass_shouldReturnNull() {
+        Field field = getField();
+        Class<?> clasz = null;
+        String result = ColumnUtils.getDefaultValue(field, clasz);
+        assertNull(result);
+    }
+
+    private Field getField() {
+        // Implement method to get a Field object
+    }
+
+    private Class<?> getClass() {
+        // Implement method to get a Class object
+    }
+
+    private void setDefaultColumnDefaultValue(String defaultValue) {
+        // Implement method to set a default column default value
+    }
+
+    private DefaultValue getDefaultValueAnnotation(String value) {
+        // Implement method to get a DefaultValue annotation with the specified value
+    }
+}

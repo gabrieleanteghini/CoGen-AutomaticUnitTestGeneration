@@ -1,0 +1,43 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class dropTabelIndexTest {
+
+    private CreateMysqlTablesMapper mapper = new CreateMysqlTablesMapperImpl();
+
+    @Test
+    public void testDropTabelIndex() {
+        Map<String, Object> tableMap = new HashMap<>();
+        tableMap.put("tableName", "my_table");
+        tableMap.put("indexName", "my_index");
+
+        mapper.dropTabelIndex(tableMap);
+    }
+    
+    @Test
+    public void testDropTabelIndex_NullTableMap() {
+        Map<String, Object> tableMap = null;
+
+        assertThrows(NullPointerException.class, () -> {
+            mapper.dropTabelIndex(tableMap);
+        });
+    }
+    
+    @Test
+    public void testDropTabelIndex_EmptyTableMap() {
+        Map<String, Object> tableMap = new HashMap<>();
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            mapper.dropTabelIndex(tableMap);
+        });
+    }
+
+    // Add more test methods here to cover other scenarios
+
+}

@@ -1,0 +1,50 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class getRetryPushTimeoutTest {
+
+    @Test
+    public void testGetRetryPushTimeout() {
+        Docker docker = new Docker();
+        int retryPushTimeout = docker.getRetryPushTimeout();
+        assertEquals(0, retryPushTimeout);
+    }
+
+    @Test
+    public void testDefaultRetryPushTimeout() {
+        Docker docker = new Docker();
+        int retryPushTimeout = docker.getRetryPushTimeout();
+        assertEquals(0, retryPushTimeout);
+    }
+
+    @Test
+    public void testIncreaseRetryPushTimeout() {
+        Docker docker = new Docker();
+        docker.setRetryPushTimeout(5);
+        int retryPushTimeout = docker.getRetryPushTimeout();
+        assertEquals(5, retryPushTimeout);
+    }
+
+    @Test
+    public void testDecreaseRetryPushTimeout() {
+        Docker docker = new Docker();
+        docker.setRetryPushTimeout(5);
+        docker.setRetryPushTimeout(3);
+        int retryPushTimeout = docker.getRetryPushTimeout();
+        assertEquals(3, retryPushTimeout);
+    }
+}

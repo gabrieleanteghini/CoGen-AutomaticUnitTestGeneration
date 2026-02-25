@@ -1,0 +1,32 @@
+package com.gitee.sunchenbin.mybatis.actable.command;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class setOrderByTest {
+
+    @Test
+    public void testSetOrderBy() {
+        BaseModel baseModel = new BaseModel();
+        
+        // Test case 1: Valid input
+        LinkedHashMap<String, String> orderBy1 = new LinkedHashMap<>();
+        orderBy1.put("id", "asc");
+        orderBy1.put("name", "desc");
+    
+        baseModel.setOrderBy(orderBy1);
+        assertEquals(orderBy1, baseModel.getOrderBy());
+    
+        // Test case 2: Empty input
+        LinkedHashMap<String, String> orderBy2 = new LinkedHashMap<>();
+    
+        baseModel.setOrderBy(orderBy2);
+        assertEquals(orderBy2, baseModel.getOrderBy());
+    
+        // Test case 3: Null input
+        LinkedHashMap<String, String> orderBy3 = null;
+    
+        baseModel.setOrderBy(orderBy3);
+        assertNull(baseModel.getOrderBy());
+    }
+}

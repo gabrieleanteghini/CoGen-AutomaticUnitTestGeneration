@@ -1,0 +1,86 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class resetFiltersTest {
+
+    @BeforeEach
+    public void setUp() {
+        // Initialize any required objects or dependencies
+    }
+
+    @AfterEach
+    public void tearDown() {
+        // Clean up any resources used during the test
+    }
+
+    @Test
+    public void testResetFilters_withUseDefaultFilters() {
+        // Arrange
+        ClassScaner classScaner = new ClassScaner();        
+
+        // Act
+        classScaner.resetFilters(true);
+
+        // Assert
+        assertTrue(classScaner.includeFilters.isEmpty());
+        assertTrue(classScaner.excludeFilters.isEmpty());
+    }
+
+    @Test
+    public void testResetFilters_withoutUseDefaultFilters() {
+        // Arrange
+        ClassScaner classScaner = new ClassScaner();        
+
+        // Act
+        classScaner.resetFilters(false);
+
+        // Assert
+        assertTrue(classScaner.includeFilters.isEmpty());
+        assertTrue(classScaner.excludeFilters.isEmpty());
+    }
+
+    @Test
+    public void testResetFilters_withExistingIncludeFilters() {
+        // Arrange
+        ClassScaner classScaner = new ClassScaner();
+        classScaner.addIncludeFilter(new AnnotationTypeFilter(Test.class));
+
+        // Act
+        classScaner.resetFilters(true);
+
+        // Assert
+        assertTrue(classScaner.includeFilters.isEmpty());
+        assertTrue(classScaner.excludeFilters.isEmpty());
+    }
+
+    @Test
+    public void testResetFilters_withExistingExcludeFilters() {
+        // Arrange
+        ClassScaner classScaner = new ClassScaner();
+        classScaner.addExcludeFilter(new AnnotationTypeFilter(Ignore.class));
+
+        // Act
+        classScaner.resetFilters(true);
+
+        // Assert
+        assertTrue(classScaner.includeFilters.isEmpty());
+        assertTrue(classScaner.excludeFilters.isEmpty());
+    }
+
+    @Test
+    public void testResetFilters_withUseDefaultFiltersFalse() {
+        // Arrange
+        ClassScaner classScaner = new ClassScaner();
+        classScaner.addIncludeFilter(new AnnotationTypeFilter(Test.class));
+        classScaner.addExcludeFilter(new AnnotationTypeFilter(Ignore.class));
+
+        // Act
+        classScaner.resetFilters(false);
+
+        // Assert
+        assertTrue(classScaner.includeFilters.isEmpty());
+        assertTrue(classScaner.excludeFilters.isEmpty());
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "endpoint": "https://testingstudents.openai.azure.com",
+    "apiKey": "YOUR_API_KEY_HERE",
+    "apiVersion": "YOUR_API_VERSION_HERE",
+    "model": "YOUR_MODEL_NAME_HERE"
+}

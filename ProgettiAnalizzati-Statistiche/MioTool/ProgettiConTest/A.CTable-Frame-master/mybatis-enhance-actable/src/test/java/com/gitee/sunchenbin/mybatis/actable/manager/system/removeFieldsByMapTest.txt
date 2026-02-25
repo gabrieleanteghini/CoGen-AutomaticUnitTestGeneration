@@ -1,0 +1,61 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
+
+public class removeFieldsByMapTest {
+
+    @Test
+    void testRemoveFieldsByMap() {
+        SysMysqlCreateTableManagerImpl manager = new SysMysqlCreateTableManagerImpl();
+
+        // Test case 1: removeTableMap is empty
+        Map<String, TableConfig> removeTableMap1 = new HashMap<>();
+        manager.removeFieldsByMap(removeTableMap1);
+        // Add assertions here
+
+        // Test case 2: removeTableMap has one entry
+        Map<String, TableConfig> removeTableMap2 = new HashMap<>();
+        TableConfig tableConfig = new TableConfig();
+        // Set properties of tableConfig if needed
+        removeTableMap2.put("table1", tableConfig);
+        manager.removeFieldsByMap(removeTableMap2);
+        // Add assertions here
+
+        // Test case 3: removeTableMap has multiple entries
+        Map<String, TableConfig> removeTableMap3 = new HashMap<>();
+        TableConfig tableConfig1 = new TableConfig();
+        // Set properties of tableConfig1 if needed
+        removeTableMap3.put("table1", tableConfig1);
+        TableConfig tableConfig2 = new TableConfig();
+        // Set properties of tableConfig2 if needed
+        removeTableMap3.put("table2", tableConfig2);
+        manager.removeFieldsByMap(removeTableMap3);
+        // Add assertions here
+
+        // Test case 4: removeTableMap is null
+        Map<String, TableConfig> removeTableMap4 = null;
+        assertThrows(NullPointerException.class, () -> manager.removeFieldsByMap(removeTableMap4));
+
+        // Test case 5: removeTableMap has one entry with empty TableConfig
+        Map<String, TableConfig> removeTableMap5 = new HashMap<>();
+        TableConfig emptyTableConfig = new TableConfig();
+        removeTableMap5.put("table1", emptyTableConfig);
+        manager.removeFieldsByMap(removeTableMap5);
+        // Add assertions here
+
+        // Test case 6: removeTableMap has one entry with list containing null
+        Map<String, TableConfig> removeTableMap6 = new HashMap<>();
+        TableConfig tableConfig3 = new TableConfig();
+        List<Object> listWithNull = new ArrayList<>();
+        listWithNull.add(null);
+        tableConfig3.setList(listWithNull);
+        removeTableMap6.put("table1", tableConfig3);
+        manager.removeFieldsByMap(removeTableMap6);
+        // Add assertions here
+    }
+}

@@ -1,0 +1,24 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.common;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class insertTest {
+
+   private BaseCRUDMapper baseCRUDMapper;
+
+   @BeforeEach
+   public void setUp() {
+      baseCRUDMapper = new BaseCRUDMapperImpl();
+   }
+
+   @Test
+   public void testInsert() {
+      SaveOrUpdateDataCommand saveOrUpdateDataCommand = new SaveOrUpdateDataCommand();
+      // Set the properties of saveOrUpdateDataCommand
+
+      int result = baseCRUDMapper.insert(saveOrUpdateDataCommand);
+
+      assertEquals(expectedResult, result);
+   }
+}

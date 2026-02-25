@@ -1,0 +1,135 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class serverIdForTest {
+
+    @Test
+    public void testServerIdFor_serverIdNotNull() {
+        // Arrange
+        ClassName className = new ClassName();
+        RegistryAuth registryAuth = createRegistryAuth("testServerId", null);
+
+        // Act
+        String result = className.serverIdFor(registryAuth);
+
+        // Assert
+        assertEquals("testServerId", result);
+    }
+
+    @Test
+    public void testServerIdFor_serverIdNull_serverAddressNotNull() {
+        // Arrange
+        ClassName className = new ClassName();
+        RegistryAuth registryAuth = createRegistryAuth(null, "testServerAddress");
+
+        // Act
+        String result = className.serverIdFor(registryAuth);
+
+        // Assert
+        assertEquals("testServerAddress", result);
+    }
+
+    @Test
+    public void testServerIdFor_serverIdNull_serverAddressNull() {
+        // Arrange
+        ClassName className = new ClassName();
+        RegistryAuth registryAuth = createRegistryAuth(null, null);
+
+        // Act
+        String result = className.serverIdFor(registryAuth);
+
+        // Assert
+        assertEquals("index.docker.io", result);
+    }
+
+    @Test
+    public void testServerIdFor_serverIdEmpty_serverAddressNotNull() {
+        // Arrange
+        ClassName className = new ClassName();
+        RegistryAuth registryAuth = createRegistryAuth("", "testServerAddress");
+
+        // Act
+        String result = className.serverIdFor(registryAuth);
+
+        // Assert
+        assertEquals("testServerAddress", result);
+    }
+    
+    @Test
+    public void testServerIdFor_serverIdEmpty_serverAddressNull() {
+        // Arrange
+        ClassName className = new ClassName();
+        RegistryAuth registryAuth = createRegistryAuth("", null);
+
+        // Act
+        String result = className.serverIdFor(registryAuth);
+
+        // Assert
+        assertEquals("index.docker.io", result);
+    }
+
+    private RegistryAuth createRegistryAuth(String serverId, String serverAddress) {
+        RegistryAuth registryAuth = new RegistryAuth();
+        registryAuth.setServerId(serverId);
+        registryAuth.setServerAddress(serverAddress);
+        return registryAuth;
+    }
+
+    // Existing test
+    @Test
+    public void testServerIdFor_serverIdNotNull_existing() {
+        // Arrange
+        ClassName className = new ClassName();
+        RegistryAuth registryAuth = new RegistryAuth();
+        registryAuth.setServerId("testServerId");
+
+        // Act
+        String result = className.serverIdFor(registryAuth);
+
+        // Assert
+        assertEquals("testServerId", result);
+    }
+
+    // Existing test
+    @Test
+    public void testServerIdFor_serverIdNull_serverAddressNotNull_existing() {
+        // Arrange
+        ClassName className = new ClassName();
+        RegistryAuth registryAuth = new RegistryAuth();
+        registryAuth.setServerAddress("testServerAddress");
+
+        // Act
+        String result = className.serverIdFor(registryAuth);
+
+        // Assert
+        assertEquals("testServerAddress", result);
+    }
+
+    // Existing test
+    @Test
+    public void testServerIdFor_serverIdNull_serverAddressNull_existing() {
+        // Arrange
+        ClassName className = new ClassName();
+        RegistryAuth registryAuth = new RegistryAuth();
+
+        // Act
+        String result = className.serverIdFor(registryAuth);
+
+        // Assert
+        assertEquals("index.docker.io", result);
+    }
+}

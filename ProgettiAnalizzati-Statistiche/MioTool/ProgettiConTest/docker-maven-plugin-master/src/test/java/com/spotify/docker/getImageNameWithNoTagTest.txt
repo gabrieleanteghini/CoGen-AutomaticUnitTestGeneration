@@ -1,0 +1,52 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class getImageNameWithNoTagTest {
+
+  @Test
+  public void testGetImageNameWithNoTag() {
+    // Test case 1: imageName with tag
+    String imageName = "myImage:latest";
+    String expected = "myImage";
+    String result = Utils.getImageNameWithNoTag(imageName);
+    assertEquals(expected, result);
+
+    // Test case 2: imageName without tag
+    imageName = "myImage";
+    expected = "myImage";
+    result = Utils.getImageNameWithNoTag(imageName);
+    assertEquals(expected, result);
+
+    // Test case 3: imageName with multiple colons
+    imageName = "myImage:tag:1.0";
+    expected = "myImage:tag";
+    result = Utils.getImageNameWithNoTag(imageName);
+    assertEquals(expected, result);
+
+    // Test case 4: imageName with tag containing multiple colons
+    imageName = "myImage:latest:v1.0";
+    expected = "myImage:latest";
+    result = Utils.getImageNameWithNoTag(imageName);
+    assertEquals(expected, result);
+
+    // Test case 5: imageName with trailing colon
+    imageName = "myImage:";
+    expected = "myImage";
+    result = Utils.getImageNameWithNoTag(imageName);
+    assertEquals(expected, result);
+  }
+}

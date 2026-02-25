@@ -1,0 +1,133 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class getColumnNameTest {
+
+    @Test
+    public void testGetColumnNameWhenFieldHasColumnAnnotation() {
+        // Setup
+        Field field = ...; // Create a Field object
+        Class<?> clasz = ...; // Create a Class object
+
+        // Exercise
+        String result = ColumnUtils.getColumnName(field, clasz);
+
+        // Verify
+        assertNotNull(result);
+        // Add more assertions if necessary
+    }
+
+    @Test
+    public void testGetColumnNameWhenColumnHasNameValue() {
+        // Setup
+        Field field = ...; // Create a Field object
+        Class<?> clasz = ...; // Create a Class object
+
+        // Exercise
+        String result = ColumnUtils.getColumnName(field, clasz);
+
+        // Verify
+        assertNotNull(result);
+        // Add more assertions if necessary
+    }
+
+    @Test
+    public void testGetColumnNameWhenColumnCommonHasNameValue() {
+        // Setup
+        Field field = ...; // Create a Field object
+        Class<?> clasz = ...; // Create a Class object
+
+        // Exercise
+        String result = ColumnUtils.getColumnName(field, clasz);
+
+        // Verify
+        assertNotNull(result);
+        // Add more assertions if necessary
+    }
+
+    @Test
+    public void testGetColumnNameWhenTableFieldHasValueAndExist() {
+        // Setup
+        Field field = ...; // Create a Field object
+        Class<?> clasz = ...; // Create a Class object
+
+        // Exercise
+        String result = ColumnUtils.getColumnName(field, clasz);
+
+        // Verify
+        assertNotNull(result);
+        // Add more assertions if necessary
+    }
+
+    @Test
+    public void testGetColumnNameWhenTableIdHasValue() {
+        // Setup
+        Field field = ...; // Create a Field object
+        Class<?> clasz = ...; // Create a Class object
+
+        // Exercise
+        String result = ColumnUtils.getColumnName(field, clasz);
+
+        // Verify
+        assertNotNull(result);
+        // Add more assertions if necessary
+    }
+
+    @Test
+    public void testGetColumnNameWhenNoAnnotationAvailable() {
+        // Setup
+        Field field = ...; // Create a Field object
+        Class<?> clasz = ...; // Create a Class object
+
+        // Exercise
+        String result = ColumnUtils.getColumnName(field, clasz);
+
+        // Verify
+        assertNull(result);
+        // Add more assertions if necessary
+    }
+
+    @Test
+    public void testGetColumnNameWhenColumnHasEmptyNameValue() {
+        // Setup
+        Field field = ...; // Create a Field object
+        Class<?> clasz = ...; // Create a Class object
+
+        // Exercise
+        String result = ColumnUtils.getColumnName(field, clasz);
+
+        // Verify
+        assertNotNull(result);
+        // Add more assertions if necessary
+    }
+
+    @Test
+    public void testGetColumnNameWhenColumnCommonHasEmptyNameValue() {
+        // Setup
+        Field field = ...; // Create a Field object
+        Class<?> clasz = ...; // Create a Class object
+
+        // Exercise
+        String result = ColumnUtils.getColumnName(field, clasz);
+
+        // Verify
+        assertNotNull(result);
+        // Add more assertions if necessary
+    }
+
+    @Test
+    public void testGetColumnNameWhenTableFieldHasEmptyValueAndExist() {
+        // Setup
+        Field field = ...; // Create a Field object
+        Class<?> clasz = ...; // Create a Class object
+
+        // Exercise
+        String result = ColumnUtils.getColumnName(field, clasz);
+
+        // Verify
+        assertNotNull(result);
+        // Add more assertions if necessary
+    }
+}

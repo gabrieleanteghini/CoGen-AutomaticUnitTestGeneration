@@ -1,0 +1,28 @@
+package com.gitee.sunchenbin.mybatis.actable.dao.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+public class addTableIndexTest {
+
+    @Test
+    public void testAddTableIndex() {
+        CreateMysqlTablesMapper createMysqlTablesMapper = new CreateMysqlTablesMapperImpl();
+        
+        // Test case 1: Valid input
+        Map<String, Object> tableMap1 = new HashMap<>();
+        // Set values for tableMap1
+        
+        assertDoesNotThrow(() -> {
+            createMysqlTablesMapper.addTableIndex(tableMap1);
+        });
+        
+        // Test case 2: Invalid input
+        Map<String, Object> tableMap2 = new HashMap<>();
+        // Set invalid values for tableMap2
+        
+        assertThrows(Exception.class, () -> {
+            createMysqlTablesMapper.addTableIndex(tableMap2);
+        });
+    }
+}

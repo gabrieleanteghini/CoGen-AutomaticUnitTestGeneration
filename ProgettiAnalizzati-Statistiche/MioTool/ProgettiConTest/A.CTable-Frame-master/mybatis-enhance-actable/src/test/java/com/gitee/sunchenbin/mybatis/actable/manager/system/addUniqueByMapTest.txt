@@ -1,0 +1,117 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+import java.util.*;
+
+public class addUniqueByMapTest {
+    
+    private SysMysqlCreateTableManagerImpl manager;
+    
+    @BeforeEach
+    public void setUp() {
+        manager = new SysMysqlCreateTableManagerImpl();
+    }
+    
+    @Test
+    public void addUniqueByMap_shouldNotAddUnique_whenMapIsEmpty() {
+        // Arrange
+        Map<String, TableConfig> addUniqueMap = new HashMap<>();
+        
+        // Act
+        manager.addUniqueByMap(addUniqueMap);
+        
+        // Assert
+        // Make your assertions here
+    }
+    
+    @Test
+    public void addUniqueByMap_shouldNotAddUnique_whenMapDoesNotContainUniqueFields() {
+        // Arrange
+        Map<String, TableConfig> addUniqueMap = new HashMap<>();
+        TableConfig tableConfig = new TableConfig();
+        addUniqueMap.put("tableName", tableConfig);
+        tableConfig.setList(new ArrayList<>());
+        
+        // Act
+        manager.addUniqueByMap(addUniqueMap);
+        
+        // Assert
+        // Make your assertions here
+    }
+    
+    @Test
+    public void addUniqueByMap_shouldAddUnique_whenMapContainsUniqueFields() {
+        // Arrange
+        Map<String, TableConfig> addUniqueMap = new HashMap<>();
+        TableConfig tableConfig = new TableConfig();
+        CreateTableParam createTableParam = new CreateTableParam();
+        createTableParam.setFiledUniqueName("uniqueName");
+        tableConfig.setList(Arrays.asList(createTableParam));
+        addUniqueMap.put("tableName", tableConfig);
+        
+        // Act
+        manager.addUniqueByMap(addUniqueMap);
+        
+        // Assert
+        // Make your assertions here
+    }
+    
+    @Test
+    public void addUniqueByMap_shouldNotAddUnique_whenMapContainsNullTableConfig() {
+        // Arrange
+        Map<String, TableConfig> addUniqueMap = new HashMap<>();
+        addUniqueMap.put("tableName", null);
+        
+        // Act
+        manager.addUniqueByMap(addUniqueMap);
+        
+        // Assert
+        // Make your assertions here
+    }
+    
+    @Test
+    public void addUniqueByMap_shouldNotAddUnique_whenMapContainsNullCreateTableParam() {
+        // Arrange
+        Map<String, TableConfig> addUniqueMap = new HashMap<>();
+        TableConfig tableConfig = new TableConfig();
+        tableConfig.setList(Arrays.asList(null));
+        addUniqueMap.put("tableName", tableConfig);
+        
+        // Act
+        manager.addUniqueByMap(addUniqueMap);
+        
+        // Assert
+        // Make your assertions here
+    }
+    
+    @Test
+    public void addUniqueByMap_shouldNotAddUnique_whenMapContainsEmptyCreateTableParamList() {
+        // Arrange
+        Map<String, TableConfig> addUniqueMap = new HashMap<>();
+        TableConfig tableConfig = new TableConfig();
+        tableConfig.setList(Collections.emptyList());
+        addUniqueMap.put("tableName", tableConfig);
+        
+        // Act
+        manager.addUniqueByMap(addUniqueMap);
+        
+        // Assert
+        // Make your assertions here
+    }
+    
+    @Test
+    public void addUniqueByMap_shouldNotAddUnique_whenTableConfigListContainsNullCreateTableParam() {
+        // Arrange
+        Map<String, TableConfig> addUniqueMap = new HashMap<>();
+        TableConfig tableConfig = new TableConfig();
+        tableConfig.setList(Arrays.asList(new CreateTableParam(), null));
+        addUniqueMap.put("tableName", tableConfig);
+        
+        // Act
+        manager.addUniqueByMap(addUniqueMap);
+        
+        // Assert
+        // Make your assertions here
+    }
+}

@@ -1,0 +1,35 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.util;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+import org.springframework.context.ApplicationContext;
+
+public class getApplicationContextTest {
+
+  @Test
+  public void testGetApplicationContext() {
+    // Test case 1
+    ConfigurationUtil configurationUtil = new ConfigurationUtil();
+    ApplicationContext applicationContext = configurationUtil.getApplicationContext();
+    assertNull(applicationContext);
+    
+    // Test case 2
+    // ... Add more test cases here ...
+    
+    // Test case 3: Try to get application context after setting it
+    ApplicationContext appContext = new ApplicationContext() {
+        // Implement the methods of ApplicationContext if required
+    };
+    configurationUtil.setApplicationContext(appContext);
+    applicationContext = configurationUtil.getApplicationContext();
+    assertNotNull(applicationContext);
+
+    // Test case 4: Try to get bean from application context
+    Object bean = configurationUtil.getBean("beanName");
+    assertNull(bean);
+
+    // Test case 5: Try to get configuration value from properties
+    String configValue = configurationUtil.getConfig("configKey");
+    assertNull(configValue);
+  }
+}

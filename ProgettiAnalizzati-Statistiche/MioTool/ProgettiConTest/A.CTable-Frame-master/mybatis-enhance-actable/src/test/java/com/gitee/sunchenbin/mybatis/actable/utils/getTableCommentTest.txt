@@ -1,0 +1,58 @@
+package com.gitee.sunchenbin.mybatis.actable.utils;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class getTableCommentTest {
+
+    @Test
+    void testGetTableCommentNoTableAnnotation() {
+        Class<?> clasz = MyClass.class;
+        String result = ColumnUtils.getTableComment(clasz);
+        assertEquals("", result);
+    }
+
+    @Test
+    void testGetTableCommentTableAnnotationWithComment() {
+        Class<?> clasz = MyClass.class;
+        String result = ColumnUtils.getTableComment(clasz);
+        assertEquals("Expected table comment value", result);
+    }
+
+    @Test
+    void testGetTableCommentTableCommentAnnotationWithValue() {
+        Class<?> clasz = MyClass.class;
+        String result = ColumnUtils.getTableComment(clasz);
+        assertEquals("Expected table comment value", result);
+    }
+
+    @Test
+    void testGetTableCommentEmptyAnnotations() {
+        Class<?> clasz = MyClass.class;
+        String result = ColumnUtils.getTableComment(clasz);
+        assertEquals("", result);
+    }
+
+    // Additional tests
+
+    @Test
+    void testGetTableCommentTableAnnotationEmptyComment() {
+        Class<?> clasz = MyClass.class;
+        String result = ColumnUtils.getTableComment(clasz);
+        assertEquals("", result);
+    }
+
+    @Test
+    void testGetTableCommentTableCommentAnnotationEmptyValue() {
+        Class<?> clasz = MyClass.class;
+        String result = ColumnUtils.getTableComment(clasz);
+        assertEquals("", result);
+    }
+
+    @Test
+    void testGetTableCommentNoAnnotations() {
+        Class<?> clasz = MyClass.class;
+        String result = ColumnUtils.getTableComment(clasz);
+        assertEquals("", result);
+    }
+}

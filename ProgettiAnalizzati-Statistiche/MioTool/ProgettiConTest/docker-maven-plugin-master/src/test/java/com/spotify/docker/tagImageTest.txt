@@ -1,0 +1,38 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class tagImageTest {
+
+    @Test
+    public void testTagImage() {
+        DockerClient docker = new DockerClient();
+        boolean forceTags = false;
+
+        BuildMojo buildMojo = new BuildMojo();
+
+        // Test case 1: Add test case description here
+        buildMojo.tagImage(docker, forceTags);
+        // Assertions for test case 1
+
+        // Test case 2: Add test case description here
+        forceTags = true;
+        buildMojo.tagImage(docker, forceTags);
+        // Assertions for test case 2
+
+        // Add more test cases if needed
+    }
+}

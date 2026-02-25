@@ -1,0 +1,30 @@
+package com.gitee.sunchenbin.mybatis.actable.command;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class setMapTest {
+
+    @Test
+    public void testSetMap() {
+        TableConfig tableConfig = new TableConfig();
+        
+        // Test case 1: map is null
+        Map<String, Object> map = null;
+        tableConfig.setMap(map);
+        assertNull(tableConfig.getMap());
+        
+        // Test case 2: map is empty
+        map = new HashMap<>();
+        tableConfig.setMap(map);
+        assertNotNull(tableConfig.getMap());
+        assertTrue(tableConfig.getMap().isEmpty());
+        
+        // Test case 3: map contains elements
+        map.put("key1", "value1");
+        map.put("key2", "value2");
+        tableConfig.setMap(map);
+        assertNotNull(tableConfig.getMap());
+        assertEquals(map, tableConfig.getMap());
+    }
+}

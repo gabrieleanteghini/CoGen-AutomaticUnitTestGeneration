@@ -1,0 +1,39 @@
+package com.spotify.docker;
+
+// Merged JUnit tests
+
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class GitTest {
+
+    @Test
+    public void testGit() {
+        assertDoesNotThrow(() -> new Git());
+    }
+
+    @Test
+    public void testGit_WithInvalidGitRepository() {
+        assertDoesNotThrow(() -> {
+            Git git = new Git();
+            git.setRepo(null);
+        });
+
+        Git git = new Git();
+        assertFalse(git.isRepository());
+    }
+
+    @Test
+    public void testGit_WithValidGitRepository() {
+        assertDoesNotThrow(() -> {
+            Git git = new Git();
+            git.setRepo(new Repository());
+        });
+
+        Git git = new Git();
+        assertTrue(git.isRepository());
+    }
+}

@@ -1,0 +1,79 @@
+package com.gitee.sunchenbin.mybatis.actable.annotation;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+import com.gitee.sunchenbin.mybatis.actable.constants.DateTimeFormatConstant;
+
+public class patternTest {
+
+    @Test
+    void pattern() {
+        EnableTimeSuffix enableTimeSuffix = EnableTimeSuffix.class.getAnnotation(EnableTimeSuffix.class);
+        assertNotNull(enableTimeSuffix);
+        
+        // Test default value
+        assertEquals(DateTimeFormatConstant.DATE_MONTH, enableTimeSuffix.pattern());
+
+        // Test custom value
+        String customPattern = "yyyy-MM-dd";
+        enableTimeSuffix = new EnableTimeSuffix() {
+            @Override
+            public String pattern() {
+                return customPattern;
+            }
+            
+            @Override
+            public Class<? extends Annotation> annotationType() {
+                return EnableTimeSuffix.class;
+            }
+        };
+
+        assertEquals(customPattern, enableTimeSuffix.pattern());
+    }
+    
+    @Test
+    void patternWithValueFalse() {
+        EnableTimeSuffix enableTimeSuffix = new EnableTimeSuffix() {
+            @Override
+            public boolean value() {
+                return false;
+            }
+
+            @Override
+            public String pattern() {
+                return DateTimeFormatConstant.DATE_MONTH;
+            }
+
+            @Override
+            public Class<? extends Annotation> annotationType() {
+                return EnableTimeSuffix.class;
+            }
+        };
+
+        assertEquals(DateTimeFormatConstant.DATE_MONTH, enableTimeSuffix.pattern());
+    }
+
+    @Test
+    void patternWithCustomPattern() {
+        String customPattern = "yyyy-MM-dd";
+        EnableTimeSuffix enableTimeSuffix = new EnableTimeSuffix() {
+            @Override
+            public boolean value() {
+                return true;
+            }
+
+            @Override
+            public String pattern() {
+                return customPattern;
+            }
+
+            @Override
+            public Class<? extends Annotation> annotationType() {
+                return EnableTimeSuffix.class;
+            }
+        };
+
+        assertEquals(customPattern, enableTimeSuffix.pattern());
+    }
+}

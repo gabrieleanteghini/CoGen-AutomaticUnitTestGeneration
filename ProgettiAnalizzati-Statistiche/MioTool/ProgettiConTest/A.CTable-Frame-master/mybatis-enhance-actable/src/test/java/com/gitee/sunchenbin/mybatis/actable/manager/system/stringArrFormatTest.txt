@@ -1,0 +1,49 @@
+package com.gitee.sunchenbin.mybatis.actable.manager.system;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+import java.util.Arrays;
+
+public class stringArrFormatTest {
+
+    @Test
+    public void testStringArrFormat() {
+        SysMysqlCreateTableManagerImpl manager = new SysMysqlCreateTableManagerImpl();
+        
+        // Test case 1: arr is empty
+        String[] arr1 = {};
+        String expected1 = "";
+        String result1 = manager.stringArrFormat(arr1);
+        assertEquals(expected1, result1);
+        
+        // Test case 2: arr contains one element
+        String[] arr2 = {"a"};
+        String expected2 = "a";
+        String result2 = manager.stringArrFormat(arr2);
+        assertEquals(expected2, result2);
+        
+        // Test case 3: arr contains multiple elements
+        String[] arr3 = {"a", "b", "c"};
+        String expected3 = "a_b_c";
+        String result3 = manager.stringArrFormat(arr3);
+        assertEquals(expected3, result3);
+        
+        // Additional Test case 1: arr contains one empty string
+        String[] arr4 = {""};
+        String expected4 = "";
+        String result4 = manager.stringArrFormat(arr4);
+        assertEquals(expected4, result4);
+        
+        // Additional Test case 2: arr contains null values
+        String[] arr5 = {"a", null, "c"};
+        String expected5 = "a__c";
+        String result5 = manager.stringArrFormat(arr5);
+        assertEquals(expected5, result5);
+        
+        // Additional Test case 3: arr contains elements with leading/trailing spaces
+        String[] arr6 = {"a ", " b ", " c "};
+        String expected6 = "a__b__c";
+        String result6 = manager.stringArrFormat(arr6);
+        assertEquals(expected6, result6);
+    }
+}

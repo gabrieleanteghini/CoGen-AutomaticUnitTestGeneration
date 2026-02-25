@@ -1,0 +1,102 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+import java.io.File;
+
+public class normalizeDestTest {
+
+    private BuildMojo buildMojo;
+
+    @Before
+    public void setUp() {
+        buildMojo = new BuildMojo();
+    }
+
+    @Test
+    public void testNormalizeDest_fileWithParentPath() {
+        String filePath = "foo/bar.txt";
+
+        String normalizedDest = buildMojo.normalizeDest(filePath);
+
+        assertEquals("foo/", normalizedDest);
+    }
+
+    @Test
+    public void testNormalizeDest_fileWithoutParentPath() {
+        String filePath = "file.txt";
+
+        String normalizedDest = buildMojo.normalizeDest(filePath);
+
+        assertEquals(".", normalizedDest);
+    }
+
+    @Test
+    public void testNormalizeDest_directoryPath() {
+        String filePath = "foo/bar/";
+
+        String normalizedDest = buildMojo.normalizeDest(filePath);
+
+        assertEquals("foo/bar/", normalizedDest);
+    }
+
+    @Test
+    public void testNormalizeDest_blankFilePath() {
+        String filePath = "";
+
+        String normalizedDest = buildMojo.normalizeDest(filePath);
+
+        assertEquals("", normalizedDest);
+    }
+
+    @Test
+    public void testNormalizeDest_nullFilePath() {
+        String filePath = null;
+
+        String normalizedDest = buildMojo.normalizeDest(filePath);
+
+        assertNull(normalizedDest);
+    }
+
+    // Additional tests
+
+    @Test
+    public void testNormalizeDest_fileInSubdirectory() {
+        String filePath = "foo/bar/file.txt";
+
+        String normalizedDest = buildMojo.normalizeDest(filePath);
+
+        assertEquals("foo/bar/", normalizedDest);
+    }
+
+    @Test
+    public void testNormalizeDest_fileInRootDirectory() {
+        String filePath = "/file.txt";
+
+        String normalizedDest = buildMojo.normalizeDest(filePath);
+
+        assertEquals("/", normalizedDest);
+    }
+
+    @Test
+    public void testNormalizeDest_directoryPathWithTrailingSlash() {
+        String filePath = "foo/bar/";
+
+        String normalizedDest = buildMojo.normalizeDest(filePath);
+
+        assertEquals("foo/bar/", normalizedDest);
+    }
+}

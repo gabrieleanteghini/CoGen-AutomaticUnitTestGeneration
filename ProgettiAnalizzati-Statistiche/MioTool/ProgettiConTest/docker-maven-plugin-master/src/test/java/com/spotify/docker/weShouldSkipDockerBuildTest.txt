@@ -1,0 +1,163 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.mockito.Mockito;
+import org.apache.maven.execution.MavenSession;
+import org.apache.maven.project.MavenProject;
+import org.apache.maven.plugin.logging.Log;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.io.File;
+
+public class weShouldSkipDockerBuildTest {
+
+    private BuildMojo buildMojo;
+
+    @Before
+    public void setUp() {
+        buildMojo = new BuildMojo();
+    }
+
+    @Test
+    public void testSkipDockerBuild_PropertySkipDockerBuildIsSet_ReturnsTrue() {
+        // Arrange
+        buildMojo.skipDockerBuild = true;
+
+        // Act
+        boolean result = buildMojo.weShouldSkipDockerBuild();
+
+        // Assert
+        assertTrue(result);
+    }
+
+    @Test
+    public void testSkipDockerBuild_ProjectPackagingIsPom_ReturnsTrue() {
+        // Arrange
+        buildMojo.skipDockerBuild = false;
+        buildMojo.session = Mockito.mock(MavenSession.class);
+        MavenProject project = Mockito.mock(MavenProject.class);
+        Mockito.when(buildMojo.session.getCurrentProject()).thenReturn(project);
+        Mockito.when(project.getPackaging()).thenReturn("pom");
+
+        // Act
+        boolean result = buildMojo.weShouldSkipDockerBuild();
+
+        // Assert
+        assertTrue(result);
+    }
+
+    @Test
+    public void testSkipDockerBuild_DockerDirectoryDoesNotExist_ReturnsTrue() {
+        // Arrange
+        buildMojo.skipDockerBuild = false;
+        buildMojo.session = Mockito.mock(MavenSession.class);
+        MavenProject project = Mockito.mock(MavenProject.class);
+        Mockito.when(buildMojo.session.getCurrentProject()).thenReturn(project);
+        Mockito.when(project.getPackaging()).thenReturn("jar");
+        buildMojo.dockerDirectory = "path/to/nonexistent/directory";
+
+        // Act
+        boolean result = buildMojo.weShouldSkipDockerBuild();
+
+        // Assert
+        assertTrue(result);
+    }
+
+    @Test
+    public void testSkipDockerBuild_DockerfileDoesNotExist_ReturnsTrue() {
+        // Arrange
+        buildMojo.skipDockerBuild = false;
+        buildMojo.session = Mockito.mock(MavenSession.class);
+        MavenProject project = Mockito.mock(MavenProject.class);
+        Mockito.when(buildMojo.session.getCurrentProject()).thenReturn(project);
+        Mockito.when(project.getPackaging()).thenReturn("jar");
+        buildMojo.dockerDirectory = "path/to/existent/directory";
+
+        // Act
+        boolean result = buildMojo.weShouldSkipDockerBuild();
+
+        // Assert
+        assertTrue(result);
+    }
+
+    @Test
+    public void testSkipDockerBuild_AllConditionsMet_ReturnsFalse() {
+        // Arrange
+        buildMojo.skipDockerBuild = false;
+        buildMojo.session = Mockito.mock(MavenSession.class);
+        MavenProject project = Mockito.mock(MavenProject.class);
+        Mockito.when(buildMojo.session.getCurrentProject()).thenReturn(project);
+        Mockito.when(project.getPackaging()).thenReturn("jar");
+        buildMojo.dockerDirectory = "path/to/existent/directory";
+        Mockito.when(buildMojo.getLog()).thenReturn(Mockito.mock(Log.class));
+
+        // Act
+        boolean result = buildMojo.weShouldSkipDockerBuild();
+
+        // Assert
+        assertFalse(result);
+    }
+
+    @Test
+    public void testSkipDockerBuild_SkipDockerBuildIsFalseAndDockerDirectoryExistsWithDockerfile_ReturnsFalse() {
+        // Arrange
+        buildMojo.skipDockerBuild = false;
+        buildMojo.session = Mockito.mock(MavenSession.class);
+        MavenProject project = Mockito.mock(MavenProject.class);
+        Mockito.when(buildMojo.session.getCurrentProject()).thenReturn(project);
+        Mockito.when(project.getPackaging()).thenReturn("jar");
+        buildMojo.dockerDirectory = "path/to/existent/directory";
+        Mockito.when(buildMojo.getLog()).thenReturn(Mockito.mock(Log.class));
+        File dockerfile = Mockito.mock(File.class);
+        Mockito.when(dockerfile.exists()).thenReturn(true);
+        Mockito.when(dockerfile.isFile()).thenReturn(true);
+        Mockito.when(dockerfile.getName()).thenReturn("Dockerfile");
+        Path path = Mockito.mock(Path.class);
+        Mockito.when(path.toFile()).thenReturn(dockerfile);
+        Mockito.when(Paths.get(buildMojo.dockerDirectory, "Dockerfile")).thenReturn(path);
+
+        // Act
+        boolean result = buildMojo.weShouldSkipDockerBuild();
+
+        // Assert
+        assertFalse(result);
+    }
+
+    @Test
+    public void testSkipDockerBuild_SkipDockerBuildIsFalseAndDockerDirectoryExistsWithoutDockerfile_ReturnsTrue() {
+        // Arrange
+        buildMojo.skipDockerBuild = false;
+        buildMojo.session = Mockito.mock(MavenSession.class);
+        MavenProject project = Mockito.mock(MavenProject.class);
+        Mockito.when(buildMojo.session.getCurrentProject()).thenReturn(project);
+        Mockito.when(project.getPackaging()).thenReturn("jar");
+        buildMojo.dockerDirectory = "path/to/existent/directory";
+        Mockito.when(buildMojo.getLog()).thenReturn(Mockito.mock(Log.class));
+        File dockerfile = Mockito.mock(File.class);
+        Mockito.when(dockerfile.exists()).thenReturn(false);
+        Mockito.when(dockerfile.isFile()).thenReturn(false);
+        Path path = Mockito.mock(Path.class);
+        Mockito.when(path.toFile()).thenReturn(dockerfile);  
+        Mockito.when(Paths.get(buildMojo.dockerDirectory, "Dockerfile")).thenReturn(path);
+
+        // Act
+        boolean result = buildMojo.weShouldSkipDockerBuild();
+
+        // Assert
+        assertTrue(result);
+    }
+
+}

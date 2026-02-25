@@ -1,0 +1,46 @@
+package com.spotify.docker;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.sql.Date;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class CompositeImageNameTest {
+
+    @Test
+    public void testConstructor() {
+        // Test case 1
+        String name1 = "image1";
+        List<String> imageTags1 = new ArrayList<>();
+        imageTags1.add("tag1");
+        imageTags1.add("tag2");
+        CompositeImageName composite1 = new CompositeImageName(name1, imageTags1);
+        assertEquals(name1, composite1.getName());
+        assertEquals(imageTags1, composite1.getImageTags());
+
+        // Test case 2
+        String name2 = "image2";
+        List<String> imageTags2 = new ArrayList<>();
+        CompositeImageName composite2 = new CompositeImageName(name2, imageTags2);
+        assertEquals(name2, composite2.getName());
+        assertEquals(imageTags2, composite2.getImageTags());
+
+        // Test case 3
+        String name3 = "image3";
+        List<String> imageTags3 = new ArrayList<>();
+        imageTags3.add("tag3");
+        CompositeImageName composite3 = new CompositeImageName(name3, imageTags3);
+        assertEquals(name3, composite3.getName());
+        assertEquals(imageTags3, composite3.getImageTags());
+    }
+}

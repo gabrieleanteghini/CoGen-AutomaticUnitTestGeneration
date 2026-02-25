@@ -1,0 +1,48 @@
+package com.hisen.dao;
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+public class RedisCacheTest {
+
+  @Test
+  public void testConstructorWithNullId() {
+    assertThrows(IllegalArgumentException.class, () -> new RedisCache(null));
+  }
+
+  @Test
+  public void testConstructorWithValidId() {
+    String id = "testId";
+    RedisCache cache = new RedisCache(id);
+    assertEquals(id, cache.getId());
+  }
+
+  @Test
+  public void testConstructorWithEmptyId() {
+    String id = "";
+    RedisCache cache = new RedisCache(id);
+    assertEquals(id, cache.getId());
+  }
+
+  @Test
+  public void testConstructorWithWhitespaceId() {
+    String id = "   ";
+    RedisCache cache = new RedisCache(id);
+    assertEquals(id, cache.getId());
+  }
+
+  @Test
+  public void testConstructorWithSpecialCharactersId() {
+    String id = "@#$%^&*()";
+    RedisCache cache = new RedisCache(id);
+    assertEquals(id, cache.getId());
+  }
+
+  @Test
+  public void testConstructorWithNumericId() {
+    String id = "12345";
+    RedisCache cache = new RedisCache(id);
+    assertEquals(id, cache.getId());
+  }
+
+}
